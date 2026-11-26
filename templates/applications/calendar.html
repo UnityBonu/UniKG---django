@@ -1,0 +1,23 @@
+{% extends "applications/_cabinet.html" %}
+{% load i18n unikg %}
+{% block title %}UniKG — {% trans "Календарь дедлайнов" %}{% endblock %}
+{% block cab %}
+<h1>{% trans "Календарь дедлайнов" %}</h1>
+<p class="lead">{% trans "Сроки вузов из ваших заявок и избранного + общие даты (ОРТ, приём)." %}</p>
+{% if not has_follow %}<p class="fnote">{% trans "Совет: добавьте вузы в избранное — их сроки появятся здесь." %}</p>{% endif %}
+<div class="sub-box">
+  <b>{% icon "phone" %} {% trans "Подписаться в Google / Apple Calendar" %}</b>
+  <code>{{ ics_url }}</code>
+  <button class="btn btn-sm" type="button" data-copy="{{ ics_url }}">{% trans "Копировать ссылку" %}</button>
+  <a class="btn btn-sm btn-line" href="{{ ics_url }}">.ics</a>
+  <p class="fnote" style="margin:8px 0 0">{% trans "Ссылка личная — не делитесь ею. Новые сроки появятся в календаре автоматически." %}</p>
+</div>
+{% for ym, items in months.items %}
+  <div class="cal-month">{{ items.0.date|date:"F Y" }}</div>
+  {% for d in items %}
+  <div class="cal-item"><div class="cal-date"><b>{{ d.date.day }}</b><small>{{ d.date|date:"D" }}</small></div>
+    <div><b>{% tri d "title" %}</b><small class="muted" style="display:block">{{ d.get_kind_display }}{% if d.institution %} · {{ d.institution.abbr }}{% endif %}{% if d.url %} · <a href="{{ d.url }}" target="_blank" rel="noopener">link</a>{% endif %}</small></div>
+    <span class="cal-left{% if d.days_left <= 3 %} soon{% endif %}">{{ d.days_left }} {% trans "дн." %}</span></div>
+  {% endfor %}
+{% empty %}<div class="card"><div class="empty-box"><b>{% trans "Пока нет ближайших сроков." %}</b></div></div>{% endfor %}
+{% endblock %}

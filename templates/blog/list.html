@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load i18n static unikg %}
+{% block title %}UniKG — {% trans "Блог" %}{% endblock %}
+{% block meta_desc %}Советы абитуриентам: как выбрать вуз, подготовиться к ОРТ и собрать документы.{% endblock %}
+{% block body_class %}pg-bl{% endblock %}
+{% block fonts %}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Manrope:wght@800&family=Playfair+Display:ital,wght@0,700;0,800;1,500&display=swap">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'css/blog.css' %}">{% endblock %}
+{% block content %}
+    <section class="bl-hero"><div class="container">
+      <h1>{% trans "Блог" %}</h1>
+      <p>{% trans "Советы абитуриентам: как выбрать вуз, подготовиться к ОРТ и собрать документы." %}</p>
+    </div></section>
+    <section class="section" style="padding-top:0"><div class="container">
+      <form method="get" class="bl-tools">
+        <div><label for="blQ">{% trans "Поиск статьи" %}</label>
+          <input id="blQ" name="q" type="search" value="{{ q }}" autocomplete="off"></div>
+        <div class="chips">
+          <button type="submit" name="cat" value=""{% if not cat %} class="active"{% endif %}>{% trans "Все" %}</button>
+          {% for c in categories %}<button type="submit" name="cat" value="{{ c.slug }}"{% if cat == c.slug %} class="active"{% endif %}>{% tri c "name" %}</button>{% endfor %}
+        </div>
+      </form>
+      <div class="bl-grid">
+        {% for p in page %}
+        <a class="bl-card{% if forloop.first and page.number == 1 %} is-first{% endif %}" href="{{ p.get_absolute_url }}">
+          <div class="bl-cover {% cycle 'c0' 'c1' 'c2' 'c3' 'c4' 'c5' %}">{% if p.cover %}<img src="{{ p.cover.url }}" alt="" loading="lazy">{% endif %}</div>
+          <div class="bl-body">
+            {% if p.category %}<span class="bl-cat">{% tri p.category "name" %}</span>{% endif %}
+            <h3>{% tri p "title" %}</h3>
+            {% if p.excerpt_ru %}<p>{% tri p "excerpt" %}</p>{% endif %}
+            <span class="bl-meta">{% tdate p.published_at %} · {{ p.read_minutes }} {% trans "мин чтения" %}</span>
+            <span class="bl-more">{% trans "Читать" %} {% icon "arrow-right" %}</span>
+          </div>
+        </a>
+        {% empty %}<p class="empty" style="display:block">{% trans "Ничего не найдено." %}</p>{% endfor %}
+      </div>
+      {% include "partials/_pagination.html" %}
+    </div></section>
+{% endblock %}

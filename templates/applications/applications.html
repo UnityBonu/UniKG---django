@@ -1,0 +1,10 @@
+{% extends "applications/_cabinet.html" %}
+{% load i18n unikg %}
+{% block title %}UniKG — {% trans "Мои заявки" %}{% endblock %}
+{% block cab %}
+<h1>{% trans "Мои заявки" %}</h1>
+{% for a in apps %}<div class="card">{% include "applications/_app_card.html" %}
+  {% if a.status != "withdrawn" %}<form method="post" action="{% url 'applications:withdraw' a.pk %}" onsubmit="return confirm('?')">{% csrf_token %}<button class="btn btn-sm btn-line" type="submit">{% trans "Отозвать заявку" %}</button></form>{% endif %}</div>
+{% empty %}<div class="card"><div class="empty-box"><b>{% trans "Заявок пока нет." %}</b></div></div>{% endfor %}
+<a class="btn" href="{% url 'applications:apply_pick' %}">+ {% trans "Подать ещё заявку" %}</a>
+{% endblock %}

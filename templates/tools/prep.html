@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load i18n unikg %}
+{% block title %}UniKG — {% trans "ЖРТ тренажёр" %}{% endblock %}
+{% block body_class %}pg-colleges pg-tools{% endblock %}
+{% block content %}
+<section class="col-hero"><div class="container">
+  <span class="hero-ico">{% icon "clipboard" %}</span>
+  {% trans "ЖРТ тренажёр" %}</h1>
+  <p>{% trans "Мини-тест на 5 вопросов каждый день — по чуть-чуть, но регулярно." %}</p>
+</div></section>
+<section class="section col-body"><div class="container">
+  {% if stats %}<div class="stat-row">
+    <div><small>{% trans "Серия дней" %}</small><b>{% icon "flame" %} {{ stats.streak }}</b></div>
+    <div><small>{% trans "Ответов" %}</small><b>{{ stats.total }}</b></div>
+    <div><small>{% trans "Верно" %}</small><b>{{ stats.right }}</b></div>
+    <div><small>{% trans "Точность" %}</small><b>{{ stats.pct }}%</b></div>
+  </div>
+  <p><a class="btn btn-sm btn-line" href="{% url 'tools:prep_mistakes' %}">{% trans "Разбор ошибок" %}</a></p>
+  {% else %}<p class="fnote"><a href="{% url 'accounts:auth' %}?mode=in&amp;next={{ request.path }}">{% trans "Войдите, чтобы сохранять прогресс и серию." %}</a></p>{% endif %}
+
+  <form class="form-card" method="get"><div class="form-row">
+    <div><label for="lang">{% trans "Язык вопросов" %}</label><select id="lang" name="lang" data-submit><option value="ky"{% if lang == "ky" %} selected{% endif %}>Кыргызча</option><option value="ru"{% if lang == "ru" %} selected{% endif %}>Русский</option></select></div>
+    <div><label for="subject">{% trans "Предмет" %}</label><select id="subject" name="subject"><option value="">—</option>{% for k, v in subjects %}<option value="{{ k }}"{% if subject == k %} selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+    <div style="align-self:end"><button class="btn btn-sm" type="submit">{% trans "Другой набор" %}</button></div>
+  </div></form>
+
+  {% if questions %}
+  <form method="post" action="{% url 'tools:prep_check' %}" style="margin-top:20px">{% csrf_token %}
+    {% for q in questions %}
+    <input type="hidden" name="ids" value="{{ q.pk }}">
+    <div class="q-card"><h3>{{ forloop.counter }}. {{ q.get_subject_display }}</h3>
+      <p>{{ q.text|linebreaksbr }}</p>{% if q.image %}<img class="q-img" src="{{ q.image.url }}" alt="">{% endif %}
+      {% for c in q.shuffled %}<label class="opt-line"><input type="radio" name="q_{{ q.pk }}" value="{{ c.pk }}"><span>{{ c.text }}</span></label>{% endfor %}</div>
+    {% endfor %}
+    <button class="btn" type="submit">{% trans "Проверить" %}</button>
+  </form>
+  {% else %}<p class="lead" style="margin-top:20px">{% trans "Вопросы ещё не добавлены (добавьте их в админке)." %}</p>{% endif %}
+</div></section>
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% load i18n unikg %}
+{% block title %}UniKG — {{ inst.abbr }}{% endblock %}
+{% block meta_desc %}{{ inst.note_ru|default:inst.name_ru }}{% endblock %}
+{% block body_class %}{% if inst.kind == "uni" %}pg-unis{% else %}pg-colleges{% endif %}{% endblock %}
+{% block main %}
+<main class="section"><div class="container">
+  <a class="back" href="{% if inst.kind == 'uni' %}{% url 'catalog:universities' %}{% else %}{% url 'catalog:colleges' %}{% endif %}">{% icon "arrow-left" %} {% if inst.kind == "uni" %}{% trans "Все вузы" %}{% else %}{% trans "Все колледжи" %}{% endif %}</a>
+
+  {% if inst.photos.all %}<div class="gallery">{% for ph in inst.photos.all|slice:":4" %}<div class="shot"><img class="uni-photo" src="{{ ph.image.url }}" alt="{{ ph.caption|default:inst.abbr }}" loading="lazy"></div>{% endfor %}</div>
+  {% elif inst.cover %}<div class="gallery"><div class="shot"><img class="uni-photo" src="{{ inst.cover.url }}" alt="{{ inst.abbr }}"></div></div>{% endif %}
+
+  <div class="d-head">{% include "partials/_logo.html" with obj=inst %}
+    <div><h1>{% tri inst "name" %}</h1>
+      <div class="loc">{% if inst.city %}{% tri inst.city "name" %}{% endif %}{% if inst.address %} · {{ inst.address }}{% endif %}</div></div></div>
+  <div class="d-pills">{% include "partials/_pills.html" %}</div>
+
+  <div class="d-layout">
+    <div class="d-main">
+      <div class="card"><h2>{% if inst.kind == "uni" %}{% trans "О университете" %}{% else %}{% trans "О колледже" %}{% endif %}</h2>
+        {% if inst.about_ru or inst.about_ky or inst.about_en %}<p>{% tri inst "about" %}</p>{% else %}<p class="soon">{% trans "Информация скоро появится." %}</p>{% endif %}
+        {% if inst.study_terms %}<p><b class="hl">{% trans "Сроки обучения:" %}</b> {{ inst.study_terms }}</p>{% endif %}
+        {% if inst.warning %}<p class="warn-box">{% icon "alert" %} {{ inst.warning }}</p>{% endif %}
+      </div>
+
+      {% if inst.achievements.all %}<div class="card"><h2>{% trans "Достижения" %}</h2>
+        <ul class="ach">{% for a in inst.achievements.all %}<li>{% tri a "text" %}</li>{% endfor %}</ul></div>{% endif %}
+
+      {% if inst.alumni.all %}<div class="card"><h2>{% trans "Известные выпускники" %}</h2>
+        <div class="alumni">{% for a in inst.alumni.all %}<div class="person">
+          {% if a.photo %}<img class="avatar" src="{{ a.photo.url }}" alt="">{% else %}<span class="avatar">{{ a.initials }}</span>{% endif %}
+          <div><b>{{ a.name }}</b><span>{% tri a "description" %}</span></div></div>{% endfor %}</div></div>{% endif %}
+
+      {% if inst.faculties.all %}<div class="card"><h2>{% trans "Факультеты и специальности" %}</h2>
+        {% for fac in inst.faculties.all %}
+        <div class="fac"><h3>{% tri fac "name" %}</h3>
+          {% if fac.description_ru %}<p class="fac-desc">{% tri fac "description" %}</p>{% endif %}
+          {% if fac.programs.all %}<div class="table-wrap"><table class="prog-table"><thead><tr>
+            <th>{% trans "Специальность" %}</th><th>{% trans "Уровень" %}</th>
+            <th>{% trans "Балл: бюджет / контракт" %}</th><th>{% trans "Контракт/год" %}</th></tr></thead><tbody>
+            {% for p in fac.programs.all %}{% if p.is_published %}<tr>
+              <td><b>{% tri p "name" %}</b>{% if p.is_sample %}<span class="sample-badge">{% trans "образец" %}</span>{% endif %}
+                <small class="spark">{% if p.direction %}{% tri p.direction "name" %}{% endif %}{% if p.duration %} · {{ p.duration }}{% endif %}{% if p.study_language %} · {{ p.get_study_language_display }}{% endif %}</small></td>
+              <td>{{ p.get_level_display }}</td>
+              <td>{{ p.budget_score|default:"—" }} / {{ p.contract_score|default:"—" }}
+                {% if p.history.all %}<span class="spark">{% for h in p.history.all|slice:":3" %}{{ h.year }}: {{ h.budget_score|default:"–" }}/{{ h.contract_score|default:"–" }}{% if not forloop.last %} · {% endif %}{% endfor %}</span>{% endif %}</td>
+              <td>{% if p.contract_price %}{{ p.contract_price|intspace }}{% else %}—{% endif %}</td></tr>{% endif %}{% endfor %}
+            </tbody></table></div>{% endif %}
+        </div>{% endfor %}
+        <p class="fnote">{% trans "Проходные баллы ориентировочные — уточняйте у приёмной комиссии." %}</p>
+      </div>{% endif %}
+
+      <div class="card"><h2>{% trans "Опыт студентов" %}</h2>
+        {% for s in stories %}<div class="story"><b>{{ s.author_name }}</b><small>{{ s.get_author_role_display }} · {{ s.created|date:"d.m.Y" }}</small><p>{{ s.text|linebreaksbr }}</p></div>
+        {% empty %}<p class="soon">{% trans "Пока нет историй. Станьте первым!" %}</p>{% endfor %}
+        {% if user.is_authenticated %}
+        <form class="story-form" method="post" action="{% url 'catalog:story_create' inst.slug %}">{% csrf_token %}
+          <label>{% trans "Что бы вы хотели знать до поступления?" %}</label>
+          <textarea name="text" required minlength="20" maxlength="1500"></textarea>
+          <div class="form-inline" style="margin-top:10px">
+            <input name="author_name" placeholder="{{ user.profile.full_name }}">
+            <select name="author_role" style="width:auto">{% for k, v in story_roles %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select>
+            <button class="btn btn-sm" type="submit">{% trans "Отправить" %}</button></div>
+        </form>
+        {% else %}<p class="fnote"><a href="{% url 'accounts:auth' %}?mode=in&amp;next={{ request.path }}">{% trans "Войдите, чтобы поделиться опытом." %}</a></p>{% endif %}
+      </div>
+    </div>
+
+    <aside class="facts">
+      <h3>{% trans "Коротко" %}</h3>
+      <dl>
+        <div><dt>{% trans "Основан" %}</dt><dd>{{ inst.founded|default:"—" }}</dd></div>
+        <div><dt>{% trans "Тип" %}</dt><dd>{{ inst.get_inst_type_display|default:"—" }}</dd></div>
+        {% if inst.kind == "uni" %}<div><dt>{% trans "Язык обучения" %}</dt><dd>{{ inst.lang_codes }}</dd></div>{% endif %}
+        <div><dt>{% trans "Стоимость в год" %}</dt><dd class="price">{{ inst.price_text }}</dd></div>
+        <div><dt>{% trans "Общежитие" %}</dt><dd>{% if inst.has_dormitory %}{% trans "Есть" %}{% if inst.dorm_price_month %} · {{ inst.dorm_price_month|intspace }} сом/{% trans "мес" %}{% endif %}{% else %}—{% endif %}</dd></div>
+        {% if inst.address %}<div><dt>{% trans "Адрес" %}</dt><dd>{{ inst.address }}</dd></div>{% endif %}
+        {% if inst.phone %}<div><dt>{% trans "Телефон" %}</dt><dd>{{ inst.phone }}</dd></div>{% endif %}
+        {% if inst.website %}<div><dt>{% trans "Сайт" %}</dt><dd><a href="{{ inst.website }}" target="_blank" rel="noopener">{{ inst.website }}</a></dd></div>{% endif %}
+      </dl>
+      <a class="btn" href="{% url 'applications:apply_pick' %}?add={{ inst.slug }}">{% trans "Подать документы" %}</a>
+      <div class="card-actions">
+        {% if user.is_authenticated %}<form class="fav-form" method="post" action="{% url 'accounts:favorite' inst.slug %}">{% csrf_token %}<button class="btn btn-sm btn-heart{% if is_fav %} on{% endif %}" type="submit">{% if is_fav %}{% icon "heart-fill" %} {% trans "В избранном" %}{% else %}{% icon "heart" %} {% trans "В избранное" %}{% endif %}</button></form>{% endif %}
+        <label class="cmp-label"><input type="checkbox" class="cmp-check" data-slug="{{ inst.slug }}"> {% trans "Сравнить" %}</label>
+      </div>
+      <p><a href="{% url 'tools:cost' %}?inst={{ inst.slug }}">{% icon "wallet" %} {% trans "Сколько стоит учиться?" %}</a></p>
+      {% if deadlines %}<h3 style="margin-top:18px">{% trans "Ближайшие сроки" %}</h3>
+        {% for d in deadlines %}<p style="margin:0 0 6px"><b>{{ d.date|date:"d.m.Y" }}</b> — {% tri d "title" %}</p>{% endfor %}{% endif %}
+    </aside>
+  </div>
+
+  <section style="margin-top:34px"><h2>{% trans "Какие документы нужны" %}</h2>
+    {% if inst.kind == "uni" %}{% trans "Граждане КР" as ha %}{% trans "Иностранцы" as hb %}
+    {% else %}{% trans "На базе 9 класса" as ha %}{% trans "На базе 11 класса" as hb %}{% endif %}
+    {% include "partials/_docs_table.html" with head_a=ha head_b=hb %}</section>
+</div></main>
+{% endblock %}

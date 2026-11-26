@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n unikg %}
+{% block body_class %}pg-cab{% endblock %}
+{% block main %}
+<main class="section"><div class="container">
+  <div class="dash">
+    <aside class="dnav">
+      <a href="{% url 'applications:dashboard' %}" class="{% if cab_tab == 'home' %}active{% endif %}"><span>{% icon "home" %}</span>{% trans "Главная" %}</a>
+      <a href="{% url 'applications:applications' %}" class="{% if cab_tab == 'apps' %}active{% endif %}"><span>{% icon "university" %}</span>{% trans "Заявки" %}</a>
+      <a href="{% url 'applications:documents' %}" class="{% if cab_tab == 'docs' %}active{% endif %}"><span>{% icon "file" %}</span>{% trans "Документы" %}</a>
+      <a href="{% url 'applications:calendar' %}" class="{% if cab_tab == 'calendar' %}active{% endif %}"><span>{% icon "calendar" %}</span>{% trans "Календарь" %}</a>
+      <a href="{% url 'accounts:profile' %}" class="{% if cab_tab == 'profile' %}active{% endif %}"><span>{% icon "user" %}</span>{% trans "Профиль" %}</a>
+      <a href="{% url 'tools:hub' %}"><span>{% icon "compass" %}</span>{% trans "Инструменты" %}</a>
+      <a href="{% url 'catalog:universities' %}"><span>{% icon "search" %}</span>{% trans "Поиск вузов" %}</a>
+      {% if user.profile.role == "agent" %}<a href="{% url 'accounts:agent' %}"><span>{% icon "briefcase" %}</span>{% trans "Мои клиенты" %}</a>{% endif %}
+      <form method="post" action="{% url 'accounts:logout' %}" style="margin:0">{% csrf_token %}<a href="#" onclick="this.parentNode.submit();return false"><span>{% icon "undo" %}</span>{% trans "Выйти" %}</a></form>
+    </aside>
+    <section class="dmain">{% block cab %}{% endblock %}</section>
+  </div>
+</div></main>
+{% endblock %}

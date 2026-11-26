@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load i18n unikg %}
+{% block title %}UniKG — offline{% endblock %}
+{% block content %}
+<section class="section"><div class="container center">
+  <h1>{% icon "wifi-off" %}</h1>
+  <h2>{% trans "Нет интернета" %}</h2>
+  <p class="lead">{% trans "Ранее открытые страницы доступны. Подключитесь к сети и обновите страницу." %}</p>
+  <a class="btn" href="{% url 'core:home' %}">{% trans "На главную" %}</a>
+</div></section>
+{% endblock %}

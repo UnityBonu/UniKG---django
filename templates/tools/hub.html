@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n unikg %}
+{% block title %}UniKG — {% trans "Инструменты" %}{% endblock %}
+{% block body_class %}pg-colleges pg-tools{% endblock %}
+{% block content %}
+<section class="col-hero"><div class="container">
+  <span class="hero-ico">{% icon "compass" %}</span>
+  {% trans "Инструменты абитуриента" %}</h1>
+  <p>{% trans "Всё, чтобы осознанно выбрать вуз и не пропустить сроки." %}</p>
+</div></section>
+<section class="section col-body"><div class="container"><div class="tool-grid tool-grid-col">
+  <a class="tool-card" href="{% url 'tools:match' %}"><span class="ic">{% icon "target" %}</span><h3>{% trans "Где я пройду?" %}</h3><p>{% trans "Введите балл ОРТ — получите вузы и специальности: надёжно, реально, рискованно." %}</p></a>
+  <a class="tool-card" href="{% url 'tools:career' %}"><span class="ic">{% icon "sparkle" %}</span><h3>{% trans "Профтест" %}</h3><p>{% trans "Не знаете, кем стать? Ответьте на вопросы — подберём направления." %}</p></a>
+  <a class="tool-card" href="{% url 'catalog:compare' %}"><span class="ic">{% icon "scale" %}</span><h3>{% trans "Сравнение вузов" %}</h3><p>{% trans "До 4 вузов рядом: цена, язык, общежитие, направления." %}</p></a>
+  <a class="tool-card" href="{% url 'tools:cost' %}"><span class="ic">{% icon "wallet" %}</span><h3>{% trans "Сколько стоит учиться?" %}</h3><p>{% trans "Обучение + жильё + питание + транспорт за год." %}</p></a>
+  <a class="tool-card" href="{% url 'applications:calendar' %}"><span class="ic">{% icon "calendar" %}</span><h3>{% trans "Календарь дедлайнов" %}</h3><p>{% trans "Сроки ваших вузов, подписка в Google Calendar, напоминания." %}</p></a>
+  <a class="tool-card" href="{% url 'tools:prep' %}"><span class="ic">{% icon "clipboard" %}</span><h3>{% trans "ЖРТ тренажёр" %}</h3><p>{% trans "Ежедневный мини-тест на 5 вопросов, разбор ошибок, серия дней." %}</p></a>
+</div></div></section>
+{% endblock %}

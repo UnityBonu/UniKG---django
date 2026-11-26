@@ -1,0 +1,11 @@
+{% load i18n unikg %}
+<div class="table-wrap"><table class="docs-table"><thead><tr>
+  <th>{% trans "Документ" %}</th>
+  <th>{{ head_a }}</th><th>{{ head_b }}</th></tr></thead><tbody>
+{% for r in doc_rows %}
+  <tr><td>{% tri r "name" %}{% if r.desc_ru %}<small>{% tri r "desc" %}</small>{% endif %}</td>
+    <td class="{% if r.status_a == 'req' %}req{% elif r.status_a == 'semi' %}semi{% else %}opt{% endif %}">{% include "partials/_status.html" with s=r.status_a %}</td>
+    <td class="{% if r.status_b == 'req' %}req{% elif r.status_b == 'semi' %}semi{% else %}opt{% endif %}">{% include "partials/_status.html" with s=r.status_b %}</td></tr>
+{% empty %}<tr><td colspan="3">—</td></tr>{% endfor %}
+</tbody></table></div>
+<p class="fnote">{% trans "Точный перечень определяет приёмная комиссия. Гранты распределяются через портал Министерства (student.edu.gov.kg)." %}</p>

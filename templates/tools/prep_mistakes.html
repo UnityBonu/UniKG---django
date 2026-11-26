@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load i18n unikg %}
+{% block title %}UniKG — {% trans "Разбор ошибок" %}{% endblock %}
+{% block body_class %}pg-colleges pg-tools{% endblock %}
+{% block content %}
+<section class="col-hero"><div class="container">
+  <span class="hero-ico">{% icon "clipboard" %}</span>
+  {% trans "Разбор ошибок" %}</h1>
+  <p>{% trans "Вопросы, на которые в последний раз вы ответили неверно." %}</p>
+</div></section>
+<section class="section col-body"><div class="container">
+  {% for it in items %}
+  <div class="q-card"><p>{{ it.q.text|linebreaksbr }}</p>
+    {% if it.chosen %}<div class="opt-line wrong">{{ it.chosen.text }}</div>{% endif %}
+    {% if it.correct %}<div class="opt-line right">{{ it.correct.text }}</div>{% endif %}
+    {% if it.q.explanation %}<div class="explain">{% icon "bulb" %} {{ it.q.explanation|linebreaksbr }}</div>{% endif %}</div>
+  {% empty %}<p class="lead">{% icon "trophy" %} {% trans "Ошибок нет!" %}</p>{% endfor %}
+  <a class="btn" href="{% url 'tools:prep' %}">{% trans "К тренажёру" %}</a>
+</div></section>
+{% endblock %}

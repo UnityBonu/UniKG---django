@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load i18n unikg %}
+{% block title %}UniKG — {% trans "Сколько стоит учиться?" %}{% endblock %}
+{% block body_class %}pg-colleges pg-tools{% endblock %}
+{% block content %}
+<section class="col-hero"><div class="container">
+  <span class="hero-ico">{% icon "wallet" %}</span>
+  {% trans "Сколько стоит учиться?" %}</h1>
+  <p>{% trans "Обучение + жильё + питание + транспорт за учебный год." %}</p>
+</div></section>
+<section class="section col-body"><div class="container">
+  <form class="form-card" method="get">
+    <div class="form-row">
+      <div><label for="inst">{% trans "Вуз / колледж" %}</label>
+        <select id="inst" name="inst"><option value="">—</option>{% for i in insts %}<option value="{{ i.slug }}"{% if f.inst == i.slug %} selected{% endif %}>{{ i.abbr }} — {{ i.name_ru|truncatechars:50 }}</option>{% endfor %}</select></div>
+      <div><label for="housing">{% trans "Жильё" %}</label>
+        <select id="housing" name="housing"><option value="dorm"{% if f.housing|stringformat:"s" == "dorm" %} selected{% endif %}>{% trans "Общежитие" %}</option><option value="rent"{% if f.housing|stringformat:"s" == "rent" %} selected{% endif %}>{% trans "Съёмная квартира" %}</option><option value="family"{% if f.housing|stringformat:"s" == "family" %} selected{% endif %}>{% trans "Живу с семьёй" %}</option></select></div>
+      <div><label for="months">{% trans "Месяцев в году" %}</label>
+        <select id="months" name="months"><option value="9"{% if f.months|stringformat:"s" == "9" %} selected{% endif %}>{% trans "9" %}</option><option value="10"{% if f.months|stringformat:"s" == "10" %} selected{% endif %}>{% trans "10" %}</option><option value="12"{% if f.months|stringformat:"s" == "12" %} selected{% endif %}>{% trans "12" %}</option></select></div>
+    </div>
+    <p></p><button class="btn" type="submit">{% trans "Посчитать" %}</button>
+  </form>
+
+  {% if result %}
+  <div class="card" style="margin-top:22px">
+    <div class="eyebrow-s">{{ result.inst.abbr }}</div>
+    <div class="big-total">{{ result.total|intspace }} {% trans "сом" %}</div>
+    <p class="muted">{% trans "в год" %} · ≈ {{ result.per_month|intspace }} {% trans "сом/мес" %}</p>
+    {% for key, val, pct in result.rows %}
+    <div class="bar-row"><div class="bar-label"><span>{% if key == "tuition" %}{% trans "Обучение" %}{% elif key == "housing" %}{% trans "Жильё" %}{% elif key == "food" %}{% trans "Питание" %}{% elif key == "transport" %}{% trans "Транспорт" %}{% else %}{% trans "Прочее" %}{% endif %}</span><b>{{ val|intspace }}</b></div>
+      <div class="bar-track"><div class="bar-fill" style="width:{{ pct }}%"></div></div></div>
+    {% endfor %}
+    {% if result.no_price %}<p class="fnote">{% icon "alert" %} {% trans "У этого учреждения не указана стоимость обучения." %}</p>{% endif %}
+    {% if not result.living %}<p class="fnote">{% icon "alert" %} {% trans "Нет данных о расходах в этом городе — учтено только обучение и общежитие." %}</p>{% endif %}
+    {% if "dorm_missing" in result.notes %}<p class="fnote">{% icon "info" %} {% trans "Цена общежития не указана — взята средняя аренда по городу." %}</p>{% endif %}
+    {% if result.sample %}<p class="fnote">{% icon "info" %} {% trans "Расходы по городу — образец, замените реальными в админке." %}</p>{% endif %}
+    {% if result.usd %}<p class="fnote">$ {% icon "arrow-right" %} {% trans "сом по курсу" %} {{ result.rate }}</p>{% endif %}
+    <a class="btn btn-sm" href="{{ result.inst.get_absolute_url }}">{% trans "О вузе" %} {% icon "arrow-right" %}</a>
+  </div>
+  {% endif %}
+</div></section>
+{% endblock %}

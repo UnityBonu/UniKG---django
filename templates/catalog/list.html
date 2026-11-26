@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% load i18n unikg %}
+{% block title %}UniKG — {% if kind == "uni" %}ЖОЖдор{% else %}Колледждер{% endif %}{% endblock %}
+{% block body_class %}{% if kind == "uni" %}pg-unis{% else %}pg-colleges{% endif %}{% endblock %}
+{% block content %}
+{% if kind == "uni" %}
+    <section class="page-head"><div class="container">
+      <h1>{% trans "Каталог вузов" %}</h1>
+      <p>{% trans "Ищите по городу, типу, языку или названию. До 4 вузов можно сравнить рядом." %}</p>
+    </div></section>
+    <section class="section">
+      <div class="container catalog">
+        <form class="sidebar" id="filters" method="get" data-autosubmit>
+          <h3 class="f-title">{% trans "Фильтры" %}</h3>
+          <div class="fgrid">
+            <div><label for="q">{% trans "Поиск" %}</label><input id="q" name="q" type="search" value="{{ f.q }}"></div>
+            <div><label for="fcity">{% trans "Город" %}</label>
+              <select id="fcity" name="city"><option value="">{% trans "Все города" %}</option>{% for c in cities %}{% opt_obj c f.city %}{% endfor %}</select></div>
+            <div><label for="ftype">{% trans "Тип вуза" %}</label>
+              <select id="ftype" name="type"><option value=""{% if f.type|stringformat:"s" == "" %} selected{% endif %}>{% trans "Все" %}</option><option value="state"{% if f.type|stringformat:"s" == "state" %} selected{% endif %}>{% trans "Только государственные" %}</option><option value="private"{% if f.type|stringformat:"s" == "private" %} selected{% endif %}>{% trans "Только частные" %}</option></select></div>
+            <div><label for="ffield">{% trans "Направление" %}</label>
+              <select id="ffield" name="field"><option value=""{% if f.field|stringformat:"s" == "" %} selected{% endif %}>{% trans "Все" %}</option><option value="med"{% if f.field|stringformat:"s" == "med" %} selected{% endif %}>{% trans "Только медицинские" %}</option><option value="non"{% if f.field|stringformat:"s" == "non" %} selected{% endif %}>{% trans "Только немедицинские" %}</option></select></div>
+            <div><label for="fcampus">{% trans "Кампус" %}</label>
+              <select id="fcampus" name="campus"><option value=""{% if f.campus|stringformat:"s" == "" %} selected{% endif %}>{% trans "Все" %}</option><option value="intl"{% if f.campus|stringformat:"s" == "intl" %} selected{% endif %}>{% trans "Международные" %}</option><option value="local"{% if f.campus|stringformat:"s" == "local" %} selected{% endif %}>{% trans "Местные" %}</option></select></div>
+            <div><label>{% trans "Языки обучения" %}</label>
+              <div class="checks">{% for l in languages %}<label><input type="checkbox" name="lang" value="{{ l.code }}"{% if l.code in f.lang %} checked{% endif %}>{{ l.short }}</label>{% endfor %}</div></div>
+            <div><label for="fprice">{% trans "Стоимость / год (до)" %}</label>
+              <select id="fprice" name="price"><option value=""{% if f.price|stringformat:"s" == "" %} selected{% endif %}>{% trans "Любая" %}</option><option value="30000"{% if f.price|stringformat:"s" == "30000" %} selected{% endif %}>{% trans "до 30 000 сом" %}</option><option value="60000"{% if f.price|stringformat:"s" == "60000" %} selected{% endif %}>{% trans "до 60 000 сом" %}</option><option value="120000"{% if f.price|stringformat:"s" == "120000" %} selected{% endif %}>{% trans "до 120 000 сом" %}</option><option value="250000"{% if f.price|stringformat:"s" == "250000" %} selected{% endif %}>{% trans "до 250 000 сом" %}</option></select>
+              <div class="fnote">{% trans "Вузы без цены скрываются, если выбран этот фильтр." %}</div></div>
+          </div>
+          <button class="btn btn-sm" type="submit">{% trans "Найти" %}</button>
+          <a class="btn btn-sm btn-line" href="{% url 'catalog:universities' %}">{% trans "Сбросить" context "catalog_list" %}</a>
+        </form>
+        <div>
+          <p class="found">{% trans "Найдено:" %} <b>{{ total }}</b></p>
+          <div class="uni-list">{% for inst in page %}{% include "partials/_inst_card.html" %}{% endfor %}</div>
+          {% if not total %}<p class="empty" style="display:block">{% trans "Ничего не найдено. Измените фильтры." %}</p>{% endif %}
+          {% include "partials/_pagination.html" %}
+          <p class="fnote">{% trans "Данные ориентировочные — проверяйте на сайтах вузов." %}</p>
+        </div>
+      </div>
+    </section>
+    {% if table_rows %}
+    <section class="section alt"><div class="container">
+      <h2>{% trans "Сравнение вузов" %}</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>{% trans "Вуз" %}</th><th>{% trans "Город" %}</th><th>{% trans "Тип" %}</th><th>{% trans "Языки" %}</th><th>{% trans "Стоимость" %}</th></tr></thead>
+        <tbody>{% for u in table_rows %}<tr><td><a href="{{ u.get_absolute_url }}">{{ u.abbr }}</a></td><td>{% if u.city %}{% tri u.city "name" %}{% else %}—{% endif %}</td><td>{{ u.get_inst_type_display|default:"—" }}</td><td>{{ u.lang_codes }}</td><td>{{ u.price_text }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+    </div></section>
+    {% endif %}
+{% else %}
+    <section class="col-hero"><div class="container">
+      <h1>{% trans "Колледжи" %}</h1>
+      <p>{% trans "Выберите колледж по направлению и стоимости — или найдите по названию." %}</p>
+    </div></section>
+    <section class="section col-body"><div class="container">
+      <form class="col-filters" method="get" data-autosubmit>
+        <div class="cf-search"><label for="cq">{% trans "Поиск колледжа" %}</label><input id="cq" name="q" type="search" value="{{ f.q }}" autocomplete="off"></div>
+        <div><label for="cdir">{% trans "Направление" %}</label>
+          <select id="cdir" name="dir"><option value="">{% trans "Все направления" %}</option>{% for d in directions %}{% opt_obj d f.dir %}{% endfor %}</select></div>
+        <div><label for="cprice">{% trans "Стоимость в год" %}</label>
+          <select id="cprice" name="price"><option value=""{% if f.price|stringformat:"s" == "" %} selected{% endif %}>{% trans "Любая" %}</option><option value="30000"{% if f.price|stringformat:"s" == "30000" %} selected{% endif %}>{% trans "до 30 000 сом" %}</option><option value="40000"{% if f.price|stringformat:"s" == "40000" %} selected{% endif %}>{% trans "до 40 000 сом" %}</option><option value="50000"{% if f.price|stringformat:"s" == "50000" %} selected{% endif %}>{% trans "до 50 000 сом" %}</option></select></div>
+        <div style="align-self:end"><button class="btn btn-sm" type="submit">{% trans "Найти" %}</button></div>
+      </form>
+      <p class="found">{% trans "Найдено:" %} <b>{{ total }}</b></p>
+      <div class="uni-list">{% for inst in page %}{% include "partials/_inst_card.html" %}{% endfor %}</div>
+      {% if not total %}<p class="empty" style="display:block">{% trans "Ничего не найдено. Измените поиск или фильтры." %}</p>{% endif %}
+      {% include "partials/_pagination.html" %}
+    </div></section>
+{% endif %}
+{% endblock %}

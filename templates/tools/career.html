@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n unikg %}
+{% block title %}UniKG — {% trans "Профтест" %}{% endblock %}
+{% block body_class %}pg-colleges pg-tools{% endblock %}
+{% block content %}
+<section class="col-hero"><div class="container">
+  <span class="hero-ico">{% icon "sparkle" %}</span>
+  {% trans "Профориентационный тест" %}</h1>
+  <p>{% trans "Выбирайте ответы, которые вам ближе всего. Верных ответов нет." %}</p>
+</div></section>
+<section class="section col-body"><div class="container">
+  {% if error %}<p class="flash flash-error">{% trans "Ответьте хотя бы на один вопрос." %}</p>{% endif %}
+  {% if not questions %}<p class="lead">{% trans "Вопросы пока не добавлены." %}</p>{% else %}
+  <form method="post">{% csrf_token %}
+    {% for q in questions %}
+    <div class="q-card"><h3>{{ forloop.counter }}. {% tri q "text" %}</h3>
+      {% for o in q.options.all %}<label class="opt-line"><input type="radio" name="q_{{ q.pk }}" value="{{ o.pk }}"><span>{% tri o "text" %}</span></label>{% endfor %}</div>
+    {% endfor %}
+    <button class="btn" type="submit">{% trans "Показать результат" %}</button>
+  </form>{% endif %}
+</div></section>
+{% endblock %}

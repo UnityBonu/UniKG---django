@@ -1,0 +1,6 @@
+{% load unikg %}{% if page.paginator.num_pages > 1 %}
+<nav class="pager" aria-label="pages">
+  {% if page.has_previous %}<a class="btn btn-sm btn-line" href="?{% if qs_base %}{{ qs_base }}&amp;{% endif %}page={{ page.previous_page_number }}">{% icon "arrow-left" %}</a>{% endif %}
+  <span>{{ page.number }} / {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a class="btn btn-sm btn-line" href="?{% if qs_base %}{{ qs_base }}&amp;{% endif %}page={{ page.next_page_number }}">{% icon "arrow-right" %}</a>{% endif %}
+</nav>{% endif %}

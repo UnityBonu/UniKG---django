@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load i18n unikg %}
+{% block title %}UniKG — {% trans "Подать заявку" %}{% endblock %}
+{% block body_class %}pg-cab{% endblock %}
+{% block main %}
+<main class="section"><div class="container wz-wrap">
+  <div class="wz-bar"><span style="width:100%"></span></div>
+  <form class="card wz" method="post">{% csrf_token %}
+    <h2>{% trans "Какой факультет или направление вы выбираете?" %}</h2>
+    {% for r in rows %}
+    <div class="prog-row">{% include "partials/_logo.html" with obj=r.inst %}<b>{% tri r.inst "name" %}</b>
+      {% if r.programs %}
+      <select name="program_{{ r.inst.pk }}"><option value="">— {% trans "специальность" %} —</option>
+        {% for p in r.programs %}<option value="{{ p.pk }}">{{ p.name_ru }} ({{ p.faculty.name_ru }})</option>{% endfor %}</select>
+      {% else %}
+      <select name="direction_{{ r.inst.pk }}"><option value="">— {% trans "направление" %} —</option>
+        {% for d in r.dirs %}<option value="{{ d.pk }}">{{ d.name_ru }}</option>{% endfor %}</select>
+      {% endif %}
+      {% if r.inst.kind == "uni" %}
+      <div class="opts small">{% for k, label in levels %}{% if k != "college" %}<label class="opt-radio"><input type="radio" name="level_{{ r.inst.pk }}" value="{{ k }}"{% if k == "bachelor" %} checked{% endif %}><span>{{ label }}</span></label>{% endif %}{% endfor %}</div>
+      {% endif %}
+    </div>
+    {% endfor %}
+
+    {% if pform %}
+    <h3>{% trans "О вас" %}</h3>
+    <label for="id_full_name">{% trans "Полное имя" %}</label>{{ pform.full_name }}{{ pform.full_name.errors }}
+    <label for="id_school">{% trans "Школа" %}</label>{{ pform.school }}{{ pform.school.errors }}
+    <label for="id_country">{% trans "Страна" %}</label>{{ pform.country }}
+    {% endif %}
+    <div class="wz-nav"><a class="btn btn-line" href="{% url 'applications:apply_pick' %}">{% trans "Назад" %}</a>
+      <button class="btn" type="submit">{% trans "Отправить заявки" %}</button></div>
+  </form>
+</div></main>
+{% endblock %}

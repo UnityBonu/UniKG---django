@@ -1,0 +1,27 @@
+{% extends "applications/_cabinet.html" %}
+{% load i18n unikg %}
+{% block title %}UniKG — {% trans "Мои документы" %}{% endblock %}
+{% block cab %}
+<h1>{% trans "Мои документы" %}</h1>
+<p class="lead">{% trans "Загружено" %}: <b>{{ have|length }}</b> {% trans "из" %} <b>{{ req|length }}</b>.
+  {% if not req %}{% trans "Список появится после первой заявки." %}{% endif %}</p>
+<p class="fnote">{% trans "Перед отправкой мы проверяем разрешение, яркость и резкость фото. Форматы: JPG, PNG, WEBP, PDF." %} (≤ {{ max_mb }} MB)</p>
+{% for r in rows %}
+<div class="doc-up {% if r.doc %}done{% else %}miss{% endif %}">
+  <div>
+    <b>{{ r.title }}</b>{% if not r.required %} <small>({% trans "по желанию" %})</small>{% endif %}
+    <small>{{ r.help }}</small>
+    {% if r.doc %}<span class="fname">{% icon "check" %} {{ r.doc.original_name }} · <a href="{{ r.doc.file.url }}" target="_blank">{% trans "открыть" %}</a></span>
+      {% for w in r.doc.warnings %}<span class="warns">{% icon "alert" %} {{ w }}</span>{% endfor %}
+    {% else %}<span class="fname">{% trans "Не загружен" %}</span>{% endif %}
+    <span class="prev" id="prev-{{ r.kind }}"></span><span class="hint" id="hint-{{ r.kind }}"></span>
+  </div>
+  <form method="post" enctype="multipart/form-data">{% csrf_token %}
+    <input type="hidden" name="kind" value="{{ r.kind }}">
+    <label class="btn btn-sm">{% if r.doc %}{% trans "Заменить" %}{% else %}{% trans "Выбрать файл" %}{% endif %}
+      <input type="file" name="file" accept="image/*,.pdf" data-docfile="{{ r.kind }}" data-maxmb="{{ max_mb }}" hidden></label>
+    <button class="btn btn-sm send" id="send-{{ r.kind }}" type="submit" hidden>{% trans "Загрузить" %}</button>
+  </form>
+</div>
+{% endfor %}
+{% endblock %}

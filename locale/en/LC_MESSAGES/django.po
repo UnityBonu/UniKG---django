@@ -1,0 +1,1337 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Мои клиенты"
+msgstr "My clients"
+
+msgid "Ведите несколько абитуриентов из одного аккаунта: откройте карточку клиента — и подавайте заявки, загружайте документы от его имени."
+msgstr "Manage several applicants from one account: open a client and apply or upload documents on their behalf."
+
+msgid "заявок"
+msgstr "apps"
+
+msgid "Открыть"
+msgstr "Open"
+
+msgid "Клиентов пока нет."
+msgstr "No clients yet."
+
+msgid "Новый клиент"
+msgstr "New client"
+
+msgid "Полное имя"
+msgstr "Full name"
+
+msgid "Телефон"
+msgstr "Phone"
+
+msgid "Страна"
+msgstr "Country"
+
+msgid "Школа"
+msgstr "School"
+
+msgid "Добавить"
+msgstr "Add"
+
+msgid "Вход"
+msgstr "Sign in"
+
+msgid "Добро пожаловать!"
+msgstr "Welcome!"
+
+msgid "Регистрация"
+msgstr "Sign up"
+
+msgid "Абитуриент"
+msgstr "Student"
+
+msgid "Родитель"
+msgstr "Parent"
+
+msgid "Агент"
+msgstr "Agent"
+
+msgid "Email или телефон"
+msgstr "Email or phone"
+
+msgid "Пароль"
+msgstr "Password"
+
+msgid "Я согласен(на) с Условиями использования и Политикой конфиденциальности"
+msgstr "I agree to the Terms & Conditions and Privacy Policy"
+
+msgid "Зарегистрироваться"
+msgstr "Sign Up"
+
+msgid "Войти"
+msgstr "Log in"
+
+msgid "Агент ведёт несколько абитуриентов; родитель видит статус заявок по коду ребёнка."
+msgstr "An agent manages several applicants; a parent sees application status using the child's code."
+
+msgid "Кабинет родителя"
+msgstr "Parent dashboard"
+
+msgid "Только просмотр. Чтобы подключить ребёнка, введите код из его профиля."
+msgstr "View only. To connect your child, enter the code from their profile."
+
+msgid "Код ученика"
+msgstr "Student code"
+
+msgid "Подключить"
+msgstr "Connect"
+
+msgid "Не загружено документов:"
+msgstr "Documents missing:"
+
+msgid "Все документы загружены"
+msgstr "All documents uploaded"
+
+msgid "Заявок пока нет."
+msgstr "No applications yet."
+
+msgid "Отключить"
+msgstr "Disconnect"
+
+msgid "Профиль"
+msgstr "Profile"
+
+msgid "Балл ОРТ (60–245)"
+msgstr "ORT score (60–245)"
+
+msgid "Напоминания о дедлайнах и статусе заявок"
+msgstr "Deadline and status reminders"
+
+msgid "Как узнать chat id: напишите боту @userinfobot и скопируйте число Id. Затем нажмите Start у бота UniKG (его название укажет администратор)."
+msgstr "To get your chat id: message @userinfobot and copy the Id number. Then press Start in the UniKG bot."
+
+msgid "Сохранить"
+msgstr "Save"
+
+msgid "Код для родителей"
+msgstr "Parent code"
+
+msgid "Родитель вводит этот код в своём кабинете и видит статусы заявок (только просмотр). Код можно сменить — все связи сбросятся."
+msgstr "A parent enters this code in their account to see application statuses (read-only). Regenerating resets all links."
+
+msgid "Копировать"
+msgstr "Copy"
+
+msgid "Сменить код"
+msgstr "Regenerate code"
+
+msgid "Подано"
+msgstr "Submitted"
+
+msgid "Документы"
+msgstr "Documents"
+
+msgid "Главная"
+msgstr "Home"
+
+msgid "Заявки"
+msgstr "Applications"
+
+msgid "Календарь"
+msgstr "Calendar"
+
+msgid "Инструменты"
+msgstr "Tools"
+
+msgid "Поиск вузов"
+msgstr "University search"
+
+msgid "Выйти"
+msgstr "Log out"
+
+msgid "Мои заявки"
+msgstr "My applications"
+
+msgid "Отозвать заявку"
+msgstr "Withdraw"
+
+msgid "Подать ещё заявку"
+msgstr "New application"
+
+msgid "Подать заявку"
+msgstr "Apply"
+
+msgid "Какой факультет или направление вы выбираете?"
+msgstr "Which faculty or field do you choose?"
+
+msgid "специальность"
+msgstr "program"
+
+msgid "направление"
+msgstr "field"
+
+msgid "О вас"
+msgstr "About you"
+
+msgid "Назад"
+msgstr "Back"
+
+msgid "Отправить заявки"
+msgstr "Send applications"
+
+msgid "Куда вы хотите поступить?"
+msgstr "Where do you want to study?"
+
+msgid "Можно выбрать 3, 4 и больше учебных заведений."
+msgstr "You can choose 3, 4 or more institutions."
+
+msgid "Университеты"
+msgstr "Universities"
+
+msgid "Колледжи"
+msgstr "Colleges"
+
+msgid "уже подано"
+msgstr "already applied"
+
+msgid "Выбрано:"
+msgstr "Selected:"
+
+msgid "Продолжить"
+msgstr "Continue"
+
+msgid "Календарь дедлайнов"
+msgstr "Deadline calendar"
+
+msgid "Сроки вузов из ваших заявок и избранного + общие даты (ОРТ, приём)."
+msgstr "Deadlines of institutions you applied to or saved, plus general dates."
+
+msgid "Совет: добавьте вузы в избранное — их сроки появятся здесь."
+msgstr "Tip: add institutions to favorites and their deadlines will appear here."
+
+msgid "Подписаться в Google / Apple Calendar"
+msgstr "Subscribe in Google / Apple Calendar"
+
+msgid "Копировать ссылку"
+msgstr "Copy link"
+
+msgid "Ссылка личная — не делитесь ею. Новые сроки появятся в календаре автоматически."
+msgstr "The link is private — don't share it. New deadlines appear automatically."
+
+msgid "дн."
+msgstr "d"
+
+msgid "Пока нет ближайших сроков."
+msgstr "No upcoming deadlines."
+
+msgid "Личный кабинет"
+msgstr "Dashboard"
+
+msgid "Заполнение профиля"
+msgstr "Profile completion"
+
+msgid "разделов заполнено"
+msgstr "sections complete"
+
+msgid "Заполнить профиль"
+msgstr "Complete profile"
+
+msgid "Куда я подал(а) документы"
+msgstr "Where I applied"
+
+msgid "Нужны документы"
+msgstr "Documents needed"
+
+msgid "На рассмотрении"
+msgstr "Under review"
+
+msgid "Выберите вуз или колледж и подайте первую заявку."
+msgstr "Browse institutions and create your first application."
+
+msgid "Осталось загрузить"
+msgstr "Still to upload"
+
+msgid "Загрузить документы"
+msgstr "Upload documents"
+
+msgid "Ближайшие сроки"
+msgstr "Upcoming deadlines"
+
+msgid "Пока нет сроков. Добавьте вузы в избранное или подайте заявку."
+msgstr "No deadlines yet. Save institutions or apply."
+
+msgid "Весь календарь"
+msgstr "Full calendar"
+
+msgid "Мои документы"
+msgstr "My documents"
+
+msgid "Загружено"
+msgstr "Uploaded"
+
+msgid "из"
+msgstr "of"
+
+msgid "Список появится после первой заявки."
+msgstr "The list appears after your first application."
+
+msgid "Перед отправкой мы проверяем разрешение, яркость и резкость фото. Форматы: JPG, PNG, WEBP, PDF."
+msgstr "Before sending we check resolution, brightness and sharpness. Formats: JPG, PNG, WEBP, PDF."
+
+msgid "по желанию"
+msgstr "optional"
+
+msgid "открыть"
+msgstr "open"
+
+msgid "Не загружен"
+msgstr "Not uploaded"
+
+msgid "Заменить"
+msgstr "Replace"
+
+msgid "Выбрать файл"
+msgstr "Choose file"
+
+msgid "Загрузить"
+msgstr "Upload"
+
+msgid "Кабинет"
+msgstr "Account"
+
+msgid "Версия для слабовидящих"
+msgstr "Accessibility"
+
+msgid "Размер текста"
+msgstr "Text size"
+
+msgid "Контраст"
+msgstr "Contrast"
+
+msgid "Чёрное на белом"
+msgstr "Black on white"
+
+msgid "Белое на чёрном"
+msgstr "White on black"
+
+msgid "Скрыть картинки"
+msgstr "Hide images"
+
+msgid "Сбросить"
+msgstr "Reset"
+
+msgid "Вы работаете от имени клиента:"
+msgstr "You are acting for client:"
+
+msgid "Выйти из карточки"
+msgstr "Leave client"
+
+msgid "Платформа подачи документов в вузы Кыргызстана."
+msgstr "Document platform for Kyrgyzstan's universities."
+
+msgid "Разделы"
+msgstr "Sections"
+
+msgid "Контакты"
+msgstr "Contact"
+
+msgid "Соцсети"
+msgstr "Social"
+
+msgid "Вузы"
+msgstr "Universities"
+
+msgid "Куралдар"
+msgstr "Tools"
+
+msgid "Заявка"
+msgstr "Apply"
+
+msgid "Салыштыруу:"
+msgstr "Compare:"
+
+msgid "Салыштыруу"
+msgstr "Compare"
+
+msgid "Все статьи"
+msgstr "All articles"
+
+msgid "мин чтения"
+msgstr "min read"
+
+msgid "Готовы подать заявку?"
+msgstr "Ready to apply?"
+
+msgid "Читайте также"
+msgstr "Read next"
+
+msgid "Читать"
+msgstr "Read"
+
+msgid "Блог"
+msgstr "Blog"
+
+msgid "Советы абитуриентам: как выбрать вуз, подготовиться к ОРТ и собрать документы."
+msgstr "Advice for applicants: choosing a university, preparing for the ORT and gathering documents."
+
+msgid "Поиск статьи"
+msgstr "Search articles"
+
+msgid "Все"
+msgstr "All"
+
+msgid "Ничего не найдено."
+msgstr "Nothing found."
+
+msgid "Сравнение"
+msgstr "Compare"
+
+msgid "До 4 вузов или колледжей рядом."
+msgstr "Up to 4 universities or colleges side by side."
+
+msgid "Отметьте «Сравнить» минимум у двух учреждений в каталоге."
+msgstr "Tick “Compare” on at least two institutions in the catalog."
+
+msgid "Открыть каталог"
+msgstr "Open catalog"
+
+msgid "Название"
+msgstr "Name"
+
+msgid "Город"
+msgstr "City"
+
+msgid "Тип"
+msgstr "Type"
+
+msgid "Языки"
+msgstr "Languages"
+
+msgid "Стоимость в год"
+msgstr "Cost per year"
+
+msgid "Общежитие"
+msgstr "Dormitory"
+
+msgid "мес"
+msgstr "mo"
+
+msgid "Основан"
+msgstr "Founded"
+
+msgid "Медицинский"
+msgstr "Medical"
+
+msgid "Международный"
+msgstr "International"
+
+msgid "Направления"
+msgstr "Fields"
+
+msgid "Подать"
+msgstr "Apply"
+
+msgid "Все вузы"
+msgstr "All universities"
+
+msgid "Все колледжи"
+msgstr "All colleges"
+
+msgid "О университете"
+msgstr "About"
+
+msgid "О колледже"
+msgstr "About"
+
+msgid "Информация скоро появится."
+msgstr "Information coming soon."
+
+msgid "Сроки обучения:"
+msgstr "Study time:"
+
+msgid "Достижения"
+msgstr "Achievements"
+
+msgid "Известные выпускники"
+msgstr "Notable alumni"
+
+msgid "Факультеты и специальности"
+msgstr "Faculties and programs"
+
+msgid "Специальность"
+msgstr "Program"
+
+msgid "Уровень"
+msgstr "Level"
+
+msgid "Балл: бюджет / контракт"
+msgstr "Score: state / contract"
+
+msgid "Контракт/год"
+msgstr "Contract/yr"
+
+msgid "образец"
+msgstr "sample"
+
+msgid "Проходные баллы ориентировочные — уточняйте у приёмной комиссии."
+msgstr "Thresholds are indicative — confirm with the admissions office."
+
+msgid "Опыт студентов"
+msgstr "Student stories"
+
+msgid "Пока нет историй. Станьте первым!"
+msgstr "No stories yet. Be the first!"
+
+msgid "Что бы вы хотели знать до поступления?"
+msgstr "What do you wish you had known before applying?"
+
+msgid "Отправить"
+msgstr "Submit"
+
+msgid "Войдите, чтобы поделиться опытом."
+msgstr "Sign in to share your experience."
+
+msgid "Коротко"
+msgstr "Quick facts"
+
+msgid "Язык обучения"
+msgstr "Language"
+
+msgid "Есть"
+msgstr "Yes"
+
+msgid "Адрес"
+msgstr "Address"
+
+msgid "Сайт"
+msgstr "Website"
+
+msgid "Подать документы"
+msgstr "Apply"
+
+msgid "В избранном"
+msgstr "Saved"
+
+msgid "В избранное"
+msgstr "Save"
+
+msgid "Сравнить"
+msgstr "Compare"
+
+msgid "Сколько стоит учиться?"
+msgstr "Cost of studying"
+
+msgid "Какие документы нужны"
+msgstr "Required documents"
+
+msgid "Каталог вузов"
+msgstr "University catalog"
+
+msgid "Ищите по городу, типу, языку или названию. До 4 вузов можно сравнить рядом."
+msgstr "Search by city, type, language or name. Compare up to 4 side by side."
+
+msgid "Фильтры"
+msgstr "Filters"
+
+msgid "Поиск"
+msgstr "Search"
+
+msgid "Тип вуза"
+msgstr "Type"
+
+msgid "Направление"
+msgstr "Field"
+
+msgid "Кампус"
+msgstr "Campus"
+
+msgid "Языки обучения"
+msgstr "Languages"
+
+msgid "Стоимость / год (до)"
+msgstr "Cost / year (up to)"
+
+msgid "Вузы без цены скрываются, если выбран этот фильтр."
+msgstr "Items without a price are hidden when this filter is on."
+
+msgid "Найти"
+msgstr "Search"
+
+msgctxt "catalog_list"
+msgid "Сбросить"
+msgstr "Reset"
+
+msgid "Найдено:"
+msgstr "Found:"
+
+msgid "Ничего не найдено. Измените фильтры."
+msgstr "Nothing found. Try different filters."
+
+msgid "Данные ориентировочные — проверяйте на сайтах вузов."
+msgstr "Data is indicative — verify on each university's site."
+
+msgid "Сравнение вузов"
+msgstr "Compare universities"
+
+msgid "Вуз"
+msgstr "University"
+
+msgid "Стоимость"
+msgstr "Cost"
+
+msgid "Выберите колледж по направлению и стоимости — или найдите по названию."
+msgstr "Pick a college by field and price — or search by name."
+
+msgid "Поиск колледжа"
+msgstr "Search a college"
+
+msgid "Ничего не найдено. Измените поиск или фильтры."
+msgstr "Nothing found. Try another search or filter."
+
+msgid "Только государственные"
+msgstr "State only"
+
+msgid "Только частные"
+msgstr "Private only"
+
+msgid "Только медицинские"
+msgstr "Medical only"
+
+msgid "Только немедицинские"
+msgstr "Non-medical only"
+
+msgid "Международные"
+msgstr "International"
+
+msgid "Местные"
+msgstr "Local"
+
+msgid "Любая"
+msgstr "Any"
+
+msgid "до 30 000 сом"
+msgstr "up to 30,000 KGS"
+
+msgid "до 60 000 сом"
+msgstr "up to 60,000 KGS"
+
+msgid "до 120 000 сом"
+msgstr "up to 120,000 KGS"
+
+msgid "до 250 000 сом"
+msgstr "up to 250,000 KGS"
+
+msgid "до 40 000 сом"
+msgstr "up to 40,000 KGS"
+
+msgid "до 50 000 сом"
+msgstr "up to 50,000 KGS"
+
+msgid "Все города"
+msgstr "All cities"
+
+msgid "Все направления"
+msgstr "All fields"
+
+msgid "Специальности"
+msgstr "Programs"
+
+msgid "Все специальности вузов и колледжей с проходными баллами. Не знаете, куда пройдёте?"
+msgstr "All programs with thresholds. Not sure where you qualify?"
+
+msgid "Откройте подбор по баллу ОРТ →"
+msgstr "Try the ORT matcher →"
+
+msgid "Вуз / колледж"
+msgstr "Institution"
+
+msgid "Гранты и стипендии"
+msgstr "Grants and scholarships"
+
+msgid "Возможности оплатить учёбу."
+msgstr "Ways to fund your studies."
+
+msgid "Подробнее"
+msgstr "Learn more"
+
+msgid "Онлайн-платформа для абитуриентов Кыргызстана"
+msgstr "Online platform for applicants in Kyrgyzstan"
+
+msgid "Укажите баллы ОРТ, найдите подходящие специальности и подайте документы онлайн через одну платформу."
+msgstr "Enter your ORT score, find matching programs and send your documents online from one platform."
+
+msgid "Где я пройду?"
+msgstr "Where can I get in?"
+
+msgid "Информатика"
+msgstr "Computer science"
+
+msgid "Бишкек - Государственный"
+msgstr "Bishkek - State"
+
+msgid "июня"
+msgstr "Jun"
+
+msgid "Документы проверены"
+msgstr "Documents checked"
+
+msgid "Собеседование"
+msgstr "Interview"
+
+msgid "Пример заявки"
+msgstr "Sample application"
+
+msgid "Университеты Кыргызстана на платформе"
+msgstr "Kyrgyzstan's universities on the platform"
+
+msgid "Всё для поступления в одном месте"
+msgstr "Everything for admission in one place"
+
+msgid "вузов в каталоге"
+msgstr "universities in the catalog"
+
+msgid "Фильтры по городу, типу, языку и направлению."
+msgstr "Filter by city, type, language and field."
+
+msgid "Балл ОРТ → вузы и специальности."
+msgstr "ORT score → universities and programs."
+
+msgid "Профтест"
+msgstr "Career test"
+
+msgid "10 вопросов — подходящие направления."
+msgstr "10 questions — matching fields."
+
+msgid "Сроки ваших вузов в одном месте + напоминания."
+msgstr "Your institutions' deadlines in one place + reminders."
+
+msgid "Обучение + общежитие + жизнь в городе."
+msgstr "Tuition + dorm + living costs."
+
+msgid "Сайт на русском, кыргызском и английском языках."
+msgstr "Available in Russian, Kyrgyz and English."
+
+msgid "Для слабовидящих"
+msgstr "For low vision"
+
+msgid "Крупный шрифт и высокий контраст — нажмите, чтобы настроить."
+msgstr "Large text and high contrast — click to adjust."
+
+msgid "Три шага — один вечер"
+msgstr "Three steps — one evening"
+
+msgid "Оформите профиль один раз, а платформа подставит ваши данные в каждую заявку."
+msgstr "Create your profile once and the platform fills it into every application."
+
+msgid "Один профиль"
+msgstr "One profile"
+
+msgid "Загрузите паспорт, аттестат и сертификат ОРТ один раз — документы хранятся в кабинете, а система проверит качество файлов."
+msgstr "Upload your passport, diploma and ORT certificate once — we check the quality of every file."
+
+msgid "Выберите вузы"
+msgstr "Choose universities"
+
+msgid "Сравнивайте до 4 вузов рядом, считайте расходы и смотрите проходные баллы по специальностям."
+msgstr "Compare up to 4 side by side, estimate costs and see program thresholds."
+
+msgid "Следите за статусом"
+msgstr "Track your status"
+
+msgid "Статус заявки, дедлайны и уведомления на email и в Telegram. Родители видят статус по вашему коду."
+msgstr "Application status, deadlines and email/Telegram alerts. Parents see status via your code."
+
+msgid "Перед началом: что понадобится"
+msgstr "Before you start: what you need"
+
+msgid "Короткий список. Файлы загружаются один раз и используются для всех заявок."
+msgstr "A short list. Upload files once and reuse them for every application."
+
+msgid "Новости и статьи"
+msgstr "News and articles"
+
+msgid "Частые вопросы"
+msgstr "Frequently asked questions"
+
+msgid "Готовы начать?"
+msgstr "Ready to start?"
+
+msgid "Нет интернета"
+msgstr "You are offline"
+
+msgid "Ранее открытые страницы доступны. Подключитесь к сети и обновите страницу."
+msgstr "Pages you opened earlier are still available. Reconnect and refresh."
+
+msgid "На главную"
+msgstr "Home"
+
+msgid "Документ"
+msgstr "Document"
+
+msgid "Точный перечень определяет приёмная комиссия. Гранты распределяются через портал Министерства (student.edu.gov.kg)."
+msgstr "The exact list is set by each institution. State grants go through the Ministry portal (student.edu.gov.kg)."
+
+msgid "Государственный"
+msgstr "State"
+
+msgid "Частный"
+msgstr "Private"
+
+msgid "Обязательно"
+msgstr "Required"
+
+msgid "Обычно требуется"
+msgstr "Usually required"
+
+msgid "Возможно"
+msgstr "Possibly"
+
+msgid "Уточняйте"
+msgstr "Ask the institution"
+
+msgid "Профориентационный тест"
+msgstr "Career orientation test"
+
+msgid "Выбирайте ответы, которые вам ближе всего. Верных ответов нет."
+msgstr "Pick the answers closest to you. There are no wrong answers."
+
+msgid "Ответьте хотя бы на один вопрос."
+msgstr "Answer at least one question."
+
+msgid "Вопросы пока не добавлены."
+msgstr "No questions yet."
+
+msgid "Показать результат"
+msgstr "Show result"
+
+msgid "Результат профтеста"
+msgstr "Test result"
+
+msgid "Ваши направления"
+msgstr "Your matching fields"
+
+msgid "Ответов учтено:"
+msgstr "Answers counted:"
+
+msgid "Где учиться:"
+msgstr "Where to study:"
+
+msgid "Специальности:"
+msgstr "Programs:"
+
+msgid "Подобрать по баллу ОРТ"
+msgstr "Match by ORT score"
+
+msgid "Пройти заново"
+msgstr "Retake"
+
+msgid "Тест — подсказка, а не приговор. Сравните с тем, что вам действительно интересно."
+msgstr "The test is a hint, not a verdict."
+
+msgid "Обучение + жильё + питание + транспорт за учебный год."
+msgstr "Tuition + housing + food + transport per academic year."
+
+msgid "Жильё"
+msgstr "Housing"
+
+msgid "Месяцев в году"
+msgstr "Months per year"
+
+msgid "Посчитать"
+msgstr "Calculate"
+
+msgid "сом"
+msgstr "KGS"
+
+msgid "в год"
+msgstr "per year"
+
+msgid "сом/мес"
+msgstr "KGS/mo"
+
+msgid "Обучение"
+msgstr "Tuition"
+
+msgid "Питание"
+msgstr "Food"
+
+msgid "Транспорт"
+msgstr "Transport"
+
+msgid "Прочее"
+msgstr "Other"
+
+msgid "У этого учреждения не указана стоимость обучения."
+msgstr "Tuition is not set for this institution."
+
+msgid "Нет данных о расходах в этом городе — учтено только обучение и общежитие."
+msgstr "No living-cost data for this city — only tuition and dorm are counted."
+
+msgid "Цена общежития не указана — взята средняя аренда по городу."
+msgstr "Dorm price is not set — average city rent was used."
+
+msgid "Расходы по городу — образец, замените реальными в админке."
+msgstr "City costs are a sample."
+
+msgid "сом по курсу"
+msgstr "KGS at rate"
+
+msgid "О вузе"
+msgstr "About"
+
+msgid "Съёмная квартира"
+msgstr "Rented flat"
+
+msgid "Живу с семьёй"
+msgstr "With family"
+
+msgid "9"
+msgstr "9"
+
+msgid "10"
+msgstr "10"
+
+msgid "12"
+msgstr "12"
+
+msgid "Инструменты абитуриента"
+msgstr "Applicant tools"
+
+msgid "Всё, чтобы осознанно выбрать вуз и не пропустить сроки."
+msgstr "Everything to choose wisely and never miss a deadline."
+
+msgid "Введите балл ОРТ — получите вузы и специальности: надёжно, реально, рискованно."
+msgstr "Enter your ORT score — safe, realistic and risky options."
+
+msgid "Не знаете, кем стать? Ответьте на вопросы — подберём направления."
+msgstr "Not sure what to study? Answer a few questions."
+
+msgid "До 4 вузов рядом: цена, язык, общежитие, направления."
+msgstr "Up to 4 side by side: price, language, dorm, fields."
+
+msgid "Обучение + жильё + питание + транспорт за год."
+msgstr "Tuition + housing + food + transport per year."
+
+msgid "Сроки ваших вузов, подписка в Google Calendar, напоминания."
+msgstr "Your deadlines, Google Calendar subscription, reminders."
+
+msgid "ЖРТ тренажёр"
+msgstr "ORT practice"
+
+msgid "Ежедневный мини-тест на 5 вопросов, разбор ошибок, серия дней."
+msgstr "Daily 5-question mini test, mistakes review, streaks."
+
+msgid "Введите балл ОРТ — мы сравним его с проходными баллами специальностей."
+msgstr "Enter your ORT score — we compare it with each program's threshold."
+
+msgid "Контракт до, сом/год"
+msgstr "Contract up to, KGS/yr"
+
+msgid "Подобрать"
+msgstr "Find"
+
+msgid "Балл ОРТ — от 60 до 245."
+msgstr "ORT score must be between 60 and 245."
+
+msgid "Ваш балл:"
+msgstr "Your score:"
+
+msgid "Найдено вариантов:"
+msgstr "Options found:"
+
+msgid "Надёжно (запас ≥15 баллов)"
+msgstr "Safe (margin ≥15)"
+
+msgid "Реально (на уровне проходного)"
+msgstr "Realistic (around the threshold)"
+
+msgid "Рискованно (до 10 баллов не хватает)"
+msgstr "Risky (up to 10 points short)"
+
+msgid "Бюджет"
+msgstr "State-funded"
+
+msgid "Контракт"
+msgstr "Contract"
+
+msgid "балл"
+msgstr "pts"
+
+msgid "По этим условиям ничего не найдено. Смягчите фильтры."
+msgstr "Nothing found. Relax the filters."
+
+msgid "Не учтены специальности без проходных баллов:"
+msgstr "Programs without thresholds are skipped:"
+
+msgid "Проходные баллы меняются каждый год и приведены ориентировочно. Решение принимает приёмная комиссия / Министерство."
+msgstr "Thresholds change every year and are indicative. The final decision is made by the institution / Ministry."
+
+msgid "Вузы и колледжи"
+msgstr "Universities & colleges"
+
+msgid "Только вузы"
+msgstr "Universities only"
+
+msgid "Только колледжи"
+msgstr "Colleges only"
+
+msgid "Любой"
+msgstr "Any"
+
+msgid "Любое"
+msgstr "Any"
+
+msgid "Мини-тест на 5 вопросов каждый день — по чуть-чуть, но регулярно."
+msgstr "A 5-question mini test every day — little, but regularly."
+
+msgid "Серия дней"
+msgstr "Day streak"
+
+msgid "Ответов"
+msgstr "Answers"
+
+msgid "Верно"
+msgstr "Correct"
+
+msgid "Точность"
+msgstr "Accuracy"
+
+msgid "Разбор ошибок"
+msgstr "Review mistakes"
+
+msgid "Войдите, чтобы сохранять прогресс и серию."
+msgstr "Sign in to save progress and streaks."
+
+msgid "Язык вопросов"
+msgstr "Language"
+
+msgid "Предмет"
+msgstr "Subject"
+
+msgid "Другой набор"
+msgstr "New set"
+
+msgid "Проверить"
+msgstr "Check"
+
+msgid "Вопросы ещё не добавлены (добавьте их в админке)."
+msgstr "No questions yet (add them in the admin)."
+
+msgid "Вопросы, на которые в последний раз вы ответили неверно."
+msgstr "Questions you last answered incorrectly."
+
+msgid "Ошибок нет!"
+msgstr "No mistakes!"
+
+msgid "К тренажёру"
+msgstr "Back to practice"
+
+msgid "Результат"
+msgstr "Result"
+
+msgid "Отлично!"
+msgstr "Excellent!"
+
+msgid "Разберите ошибки ниже — так запоминается лучше всего."
+msgstr "Review the mistakes below."
+
+msgid "Ещё 5 вопросов"
+msgstr "5 more questions"
+
+msgid "Граждане КР"
+msgstr "Citizens of KG"
+
+msgid "Иностранцы"
+msgstr "International"
+
+msgid "На базе 9 класса"
+msgstr "After grade 9"
+
+msgid "На базе 11 класса"
+msgstr "After grade 11"
+
+msgid "Гранты"
+msgstr "Grants"
+
+msgid "Основные данные"
+msgstr "Basic details"
+
+msgid "Учёба"
+msgstr "Studies"
+
+msgid "Надёжно"
+msgstr "Safe"
+
+msgid "Реально"
+msgstr "Realistic"
+
+msgid "Рискованно"
+msgstr "Risky"
+
+msgid "Поступайте в вузы Кыргызстана <em class=\"acc\">легко и надёжно</em>"
+msgstr "Apply to Kyrgyzstan's universities <em class=\"acc\">easily and reliably</em>"
+
+msgid "Эта статья пока доступна только на русском языке."
+msgstr "This article is currently available in Russian only."
+
+msgctxt "a11y"
+msgid "Сбросить"
+msgstr "Reset"
+
+msgctxt "tabbar"
+msgid "Главная"
+msgstr "Home"
+
+msgctxt "tabbar"
+msgid "Вузы"
+msgstr "Unis"
+
+msgctxt "tabbar"
+msgid "Инструменты"
+msgstr "Tools"
+
+msgctxt "tabbar"
+msgid "Кабинет"
+msgstr "Profile"
+
+msgid "Тема"
+msgstr "Theme"
+
+msgid "Меню"
+msgstr "Menu"
+
+msgid "Очистить"
+msgstr "Clear"
+
+msgid "Сравнение:"
+msgstr "Compare:"
+
+msgid "Подача документов в вузы Кыргызстана"
+msgstr "Applying to universities in Kyrgyzstan"
+
+msgid "UniKG: онлайн подача документов в вузы и колледжи Кыргызстана."
+msgstr "UniKG: apply online to universities and colleges in Kyrgyzstan."
+
+msgid "Документ об окончании школы. Если ещё не выдан — загрузите справку или выписку оценок."
+msgstr "School-leaving certificate. If not issued yet, upload your school's transcript."
+
+msgid "Скан или чёткое фото главной страницы. Должны быть видны все четыре угла."
+msgstr "Scan or clear photo of the main page. All four corners visible."
+
+msgid "Фото на светлом фоне."
+msgstr "A plain photo on a light background."
+
+msgid "Результат Общереспубликанского тестирования (электронный талон)."
+msgstr "Your national test (ORT) result."
+
+msgid "Перечень предметов и оценки по каждому."
+msgstr "Subjects and grades."
+
+msgid "Справка о состоянии здоровья (форма 086-У). Для иностранцев и медицинских направлений."
+msgstr "Health certificate (form 086-U). For international applicants and medical programs."
+
+msgid "Нужно, если документ об образовании получен за границей."
+msgstr "Needed if your education document is foreign."
+
+msgid "Переводы на русский или кыргызский, заверенные нотариусом."
+msgstr "Notarized translations into Russian or Kyrgyz."
+
+msgid "Допустимы только JPG, PNG, WEBP или PDF."
+msgstr "Only JPG, PNG, WEBP or PDF are allowed."
+
+msgid "Файл очень маленький — возможно, плохое качество."
+msgstr "The file is very small — quality may be poor."
+
+msgid "Слишком тёмное фото — добавьте света."
+msgstr "The photo is too dark — add more light."
+
+msgid "Слишком светлое / засвеченное фото."
+msgstr "The photo is overexposed."
+
+msgid "Фото выглядит размытым — переснимите, чтобы текст читался."
+msgstr "The photo looks blurry — retake it so the text is readable."
+
+msgid "Не удалось открыть изображение. Загрузите другой файл."
+msgstr "Could not open the image. Upload another file."
+
+msgid "Файл слишком большой (максимум %(mb)s МБ)."
+msgstr "The file is too large (maximum %(mb)s MB)."
+
+msgid "Низкое разрешение (%(w)s×%(h)s). Сфотографируйте ближе или сканируйте."
+msgstr "Low resolution (%(w)s×%(h)s). Take a closer photo or scan it."
+
+msgid "Выберите файл."
+msgstr "Choose a file."
+
+msgid "Выберите хотя бы одно учебное заведение."
+msgstr "Choose at least one institution."
+
+msgid "Заявка отозвана."
+msgstr "The application was withdrawn."
+
+msgid "Загружено, но: %(w)s"
+msgstr "Uploaded, but: %(w)s"
+
+msgid "Документ загружен"
+msgstr "Document uploaded"
+
+msgid "Заявок отправлено: %(n)s. Теперь загрузите документы."
+msgstr "Applications sent: %(n)s. Now upload your documents."
+
+msgid "UniKG: сроки"
+msgstr "UniKG deadlines"
+
+msgid "Сохранено."
+msgstr "Saved."
+
+msgid "Создан новый код, прежние связи удалены."
+msgstr "A new code was created; previous links were removed."
+
+msgid "Код не найден."
+msgstr "Code not found."
+
+msgid "Подключено: теперь вы видите статусы заявок ученика."
+msgstr "Connected: you can now see the status of the student's applications."
+
+msgid "Связь удалена."
+msgstr "The link was removed."
+
+msgid "Этот раздел только для агентов."
+msgstr "This section is for agents only."
+
+msgid "Клиент добавлен."
+msgstr "Client added."
+
+msgid "Спасибо! История появится после проверки администратором."
+msgstr "Thank you! Your story will appear after moderation."
+
+msgid "Текст слишком короткий (минимум 20 символов)."
+msgstr "The text is too short (at least 20 characters)."
+
+msgid "Некорректный email."
+msgstr "Invalid email."
+
+msgid "Введите email или телефон (например +996 700 123 456)."
+msgstr "Enter an email or phone (e.g. +996 700 123 456)."
+
+msgid "Такой аккаунт уже есть — войдите."
+msgstr "This account already exists — sign in."
+
+msgid "Агент / консультант"
+msgstr "Agent / consultant"
+
+msgid "Академическая справка (табель оценок)"
+msgstr "Academic transcript"
+
+msgid "Английский"
+msgstr "English"
+
+msgid "Аттестат об окончании школы"
+msgstr "School certificate"
+
+msgid "Бакалавриат"
+msgstr "Bachelor's"
+
+msgid "Выпускник"
+msgstr "Graduate"
+
+msgid "Другая страна"
+msgstr "Other country"
+
+msgid "Другое"
+msgstr "Other"
+
+msgid "Казахстан"
+msgstr "Kazakhstan"
+
+msgid "Колледж"
+msgstr "College"
+
+msgid "Колледж (СПО)"
+msgstr "College (vocational)"
+
+msgid "Кыргызский"
+msgstr "Kyrgyz"
+
+msgid "Кыргызстан"
+msgstr "Kyrgyzstan"
+
+msgid "Магистратура"
+msgstr "Master's"
+
+msgid "Медицинская справка"
+msgstr "Medical certificate"
+
+msgid "Нотариальные переводы"
+msgstr "Notarized translations"
+
+msgid "Отказ"
+msgstr "Rejected"
+
+msgid "Отозвано"
+msgstr "Withdrawn"
+
+msgid "Паспорт"
+msgstr "Passport"
+
+msgid "Принят"
+msgstr "Accepted"
+
+msgid "Приём документов"
+msgstr "Document intake"
+
+msgid "Результаты / зачисление"
+msgstr "Results / enrolment"
+
+msgid "Россия"
+msgstr "Russia"
+
+msgid "Русский"
+msgstr "Russian"
+
+msgid "Свидетельство о признании (нострификация)"
+msgstr "Recognition certificate (nostrification)"
+
+msgid "Сертификат ОРТ"
+msgstr "ORT certificate"
+
+msgid "Студент"
+msgstr "Student"
+
+msgid "Таджикистан"
+msgstr "Tajikistan"
+
+msgid "Турецкий"
+msgstr "Turkish"
+
+msgid "Узбекистан"
+msgstr "Uzbekistan"
+
+msgid "Университет / вуз"
+msgstr "University"
+
+msgid "Уточняйте у вуза"
+msgstr "Check with the university"
+
+msgid "Фото 3×4"
+msgstr "3×4 photo"
+
+msgid "Экзамен / ОРТ"
+msgstr "Exam / ORT"
+
+msgid "Можно выбрать не больше 4 учреждений"
+msgstr "You can pick up to 4 institutions"
+
+msgid "Файл слишком большой"
+msgstr "File is too large"
+
+msgid "Низкое разрешение"
+msgstr "Low resolution"
+
+msgid "Слишком тёмное фото"
+msgstr "Too dark"
+
+msgid "Слишком светлое фото"
+msgstr "Too bright"
+
+msgid "Фото размыто — переснимите"
+msgstr "Looks blurry — retake"

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load i18n unikg %}
+{% block title %}UniKG — {% trans "Результат профтеста" %}{% endblock %}
+{% block body_class %}pg-colleges pg-tools{% endblock %}
+{% block content %}
+<section class="col-hero"><div class="container">
+  <span class="hero-ico">{% icon "sparkle" %}</span>
+  {% trans "Ваши направления" %}</h1>
+  <p>{% trans "Ответов учтено:" %} {{ answered }}</p>
+</div></section>
+<section class="section col-body"><div class="container">
+  {% for r in results %}
+  <div class="card" style="margin-bottom:18px">
+    <div class="bar-row"><div class="bar-label"><b style="font-size:20px">{{ forloop.counter }}. {% tri r.direction "name" %}</b><span>{{ r.pct }}%</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:{{ r.pct }}%"></div></div></div>
+    {% if r.insts %}<p><b>{% trans "Где учиться:" %}</b> {% for i in r.insts %}<a href="{{ i.get_absolute_url }}">{{ i.abbr }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+    {% if r.programs %}<p><b>{% trans "Специальности:" %}</b> {% for p in r.programs %}{{ p.name_ru }} ({{ p.faculty.institution.abbr }}){% if not forloop.last %}; {% endif %}{% endfor %}</p>{% endif %}
+    <a class="btn btn-sm" href="{% url 'tools:match' %}?dir={{ r.direction.slug }}">{% trans "Подобрать по баллу ОРТ" %} {% icon "arrow-right" %}</a>
+  </div>
+  {% empty %}<p class="lead">—</p>{% endfor %}
+  <a class="btn btn-line" href="{% url 'tools:career' %}">{% trans "Пройти заново" %}</a>
+  <p class="fnote">{% trans "Тест — подсказка, а не приговор. Сравните с тем, что вам действительно интересно." %}</p>
+</div></section>
+{% endblock %}

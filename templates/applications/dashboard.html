@@ -1,0 +1,38 @@
+{% extends "applications/_cabinet.html" %}
+{% load i18n unikg %}
+{% block title %}UniKG — {% trans "Личный кабинет" %}{% endblock %}
+{% block cab %}
+<h1>{% trans "Личный кабинет" %}</h1>
+<div class="card">
+  <div class="eyebrow-s">{% trans "Заполнение профиля" %}</div>
+  <h2>{{ profile.full_name|default:user.get_username }}</h2>
+  <p class="muted">{{ done }}/3 {% trans "разделов заполнено" %}</p>
+  <div class="progress"><span style="width:{{ pct }}%"></span></div>
+  <div class="sect-chips">{% for ok, label in sections %}<div class="sect-chip{% if ok %} done{% endif %}">{% if ok %}{% icon "check" %}{% else %}{% icon "circle" %}{% endif %} {{ label }}</div>{% endfor %}</div>
+  {% if not profile.basics_done %}<p style="margin-top:12px"><a class="btn btn-sm" href="{% url 'accounts:profile' %}">{% trans "Заполнить профиль" %}</a></p>{% endif %}
+</div>
+
+<div class="card">
+  <div class="eyebrow-s">{% trans "Мои заявки" %}</div>
+  <h2>{% trans "Куда я подал(а) документы" %}</h2>
+  <div class="pipe">
+    <div><small>{% trans "Подано" %}</small><b>{{ apps|length }}</b></div>
+    <div class="{% if miss %}warn{% endif %}"><small>{% trans "Нужны документы" %}</small><b>{% if miss %}{{ apps|length }}{% else %}0{% endif %}</b></div>
+    <div class="ok"><small>{% trans "На рассмотрении" %}</small><b>{{ n_review }}</b></div>
+  </div>
+  {% for a in apps %}{% include "applications/_app_card.html" %}
+  {% empty %}<div class="empty-box"><b>{% trans "Заявок пока нет." %}</b><span>{% trans "Выберите вуз или колледж и подайте первую заявку." %}</span><a class="btn btn-sm" href="{% url 'applications:apply_pick' %}">{% trans "Подать заявку" %}</a></div>{% endfor %}
+</div>
+
+{% if apps and miss %}<div class="card warn-card"><h3>{% trans "Осталось загрузить" %} ({{ miss|length }})</h3>
+  <ul class="ach">{% for t_ in missing_titles %}<li><b>{{ t_ }}</b></li>{% endfor %}</ul>
+  <a class="btn btn-sm" href="{% url 'applications:documents' %}">{% trans "Загрузить документы" %}</a></div>{% endif %}
+
+<div class="card"><div class="eyebrow-s">{% trans "Ближайшие сроки" %}</div>
+  {% for d in upcoming %}<div class="cal-item"><div class="cal-date"><b>{{ d.date.day }}</b><small>{{ d.date|date:"M" }}</small></div>
+    <div><b>{% tri d "title" %}</b>{% if d.institution %}<small class="muted" style="display:block">{{ d.institution.abbr }}</small>{% endif %}</div>
+    <span class="cal-left{% if d.days_left <= 3 %} soon{% endif %}">{{ d.days_left }} {% trans "дн." %}</span></div>
+  {% empty %}<p class="muted">{% trans "Пока нет сроков. Добавьте вузы в избранное или подайте заявку." %}</p>{% endfor %}
+  <a class="btn btn-sm btn-line" href="{% url 'applications:calendar' %}">{% trans "Весь календарь" %}</a>
+</div>
+{% endblock %}

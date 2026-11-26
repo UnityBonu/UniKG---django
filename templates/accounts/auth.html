@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load i18n unikg %}
+{% block title %}UniKG — {% trans "Вход" %}{% endblock %}
+{% block body_class %}pg-cab{% endblock %}
+{% block main %}
+<main class="container">
+  <div class="card auth" id="auth" data-mode="{{ mode }}">
+    <h2>{% trans "Добро пожаловать!" %}</h2>
+    <div class="tabs">
+      <button type="button" data-mode="up"{% if mode == "up" %} class="active"{% endif %}>{% trans "Регистрация" %}</button>
+      <button type="button" data-mode="in"{% if mode == "in" %} class="active"{% endif %}>{% trans "Вход" %}</button>
+    </div>
+
+    <div class="only-up">
+      <form method="post">{% csrf_token %}
+        <input type="hidden" name="action" value="up"><input type="hidden" name="next" value="{{ next }}">
+        <div class="role">
+          <label><input type="radio" name="role" value="student" checked><span class="pill">{% trans "Абитуриент" %}</span></label>
+          <label><input type="radio" name="role" value="parent"{% if reg_form.role.value == "parent" %} checked{% endif %}><span class="pill">{% trans "Родитель" %}</span></label>
+          <label><input type="radio" name="role" value="agent"{% if reg_form.role.value == "agent" %} checked{% endif %}><span class="pill">{% trans "Агент" %}</span></label>
+        </div>
+        <label for="nm">{% trans "Полное имя" %}</label>
+        <input id="nm" name="full_name" required value="{{ reg_form.full_name.value|default:'' }}">{{ reg_form.full_name.errors }}
+        <label for="ct">{% trans "Email или телефон" %}</label>
+        <input id="ct" name="contact" required value="{{ reg_form.contact.value|default:'' }}" autocomplete="username">{{ reg_form.contact.errors }}
+        <label for="pw1">{% trans "Пароль" %}</label>
+        <input id="pw1" name="password1" type="password" minlength="6" required autocomplete="new-password">{{ reg_form.password1.errors }}
+        <label class="agree"><input type="checkbox" name="agree" required><span>{% trans "Я согласен(на) с Условиями использования и Политикой конфиденциальности" %}</span></label>{{ reg_form.agree.errors }}
+        <p></p>
+        <button class="btn full" type="submit">{% trans "Зарегистрироваться" %}</button>
+      </form>
+    </div>
+
+    <div class="only-in">
+      <form method="post">{% csrf_token %}
+        <input type="hidden" name="action" value="in"><input type="hidden" name="next" value="{{ next }}">
+        {{ login_form.non_field_errors }}
+        <label for="em">{% trans "Email или телефон" %}</label>
+        <input id="em" name="username" required autocomplete="username" value="{{ login_form.username.value|default:'' }}">
+        <label for="pw">{% trans "Пароль" %}</label>
+        <input id="pw" name="password" type="password" required autocomplete="current-password">
+        <p></p>
+        <button class="btn full" type="submit">{% trans "Войти" %}</button>
+      </form>
+    </div>
+    <p class="fnote role-note">{% trans "Агент ведёт несколько абитуриентов; родитель видит статус заявок по коду ребёнка." %}</p>
+  </div>
+</main>
+{% endblock %}

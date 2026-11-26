@@ -1,0 +1,119 @@
+{% load i18n static unikg %}{% get_current_language as LANG %}<!DOCTYPE html>
+<html lang="{{ LANG }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}UniKG — {% trans "Подача документов в вузы Кыргызстана" %}{% endblock %}</title>
+  <meta name="description" content="{% block meta_desc %}{% trans "UniKG: онлайн подача документов в вузы и колледжи Кыргызстана." %}{% endblock %}">
+  <link rel="icon" href="{% static 'img/logo.svg' %}">
+  <link rel="manifest" href="{% url 'core:manifest' %}">
+  <meta name="theme-color" content="#16a34a">
+  {% block fonts %}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&family=Unbounded:wght@600;700&family=Onest:wght@400;500;600;700&family=Source+Serif+4:ital,wght@1,500;1,600&display=swap">{% endblock %}
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/extra.css' %}">
+  {% block head %}{% endblock %}
+  <script>
+    (function () {
+      try {
+        var r = document.documentElement;
+        r.classList.add("js");
+        var m = localStorage.getItem("unikg-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        r.dataset.theme = m;
+        var a = JSON.parse(localStorage.getItem("unikg-a11y") || "{}");
+        r.dataset.size = a.size || 0; r.dataset.noimg = a.noimg ? "1" : "0";
+        if (a.contrast) r.dataset.contrast = a.contrast;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="{% block body_class %}pg-home{% endblock %}">
+  {% include "partials/_icons.html" %}
+  <header class="site-header"><div class="container bar">
+    <a class="logo" href="{% url 'core:home' %}" aria-label="UniKG"><img src="{% static 'img/logo.svg' %}" alt=""><span class="logo-text">Uni<b>KG</b></span></a>
+    <div class="nav-wrap" id="navWrap">
+      <nav class="nav" id="nav">
+        {% for item in nav_items %}<a href="{{ item.url }}" class="{% if item.active %}active{% endif %}">{% trans item.label %}</a>{% endfor %}
+      </nav>
+      <div class="tools">
+        <form class="lang" action="{% url 'set_language' %}" method="post">{% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <button type="submit" name="language" value="ru"{% if LANG == "ru" %} class="active"{% endif %}>RU</button>
+          <button type="submit" name="language" value="ky"{% if LANG == "ky" %} class="active"{% endif %}>KG</button>
+          <button type="submit" name="language" value="en"{% if LANG == "en" %} class="active"{% endif %}>EN</button>
+        </form>
+        <button class="icon-btn" type="button" id="themeBtn" aria-label="{% trans "Тема" %}">{% icon "contrast" %}</button>
+        <button class="icon-btn" type="button" id="a11yBtn" aria-label="{% trans "Версия для слабовидящих" %}">{% icon "eye" %}</button>
+        {% if user.is_authenticated %}
+          <a class="btn" href="{% if user.profile.role == 'agent' %}{% url 'accounts:agent' %}{% elif user.profile.role == 'parent' %}{% url 'accounts:parent' %}{% else %}{% url 'applications:dashboard' %}{% endif %}">{% trans "Кабинет" %}</a>
+        {% else %}
+          <a class="btn" href="{% url 'accounts:auth' %}?mode=in">{% trans "Войти" %}</a>
+        {% endif %}
+      </div>
+    </div>
+    <button class="menu-btn" type="button" id="menuBtn" aria-label="{% trans "Меню" %}">{% icon "menu" "m-open" %}{% icon "x" "m-close" %}</button>
+    <div class="a11y-panel" id="a11yPanel" hidden>
+      <b>{% trans "Версия для слабовидящих" %}</b>
+      <div class="a11y-row"><span>{% trans "Размер текста" %}</span><button type="button" data-a="size-">A−</button><button type="button" data-a="size+">A+</button></div>
+      <div class="a11y-row"><span>{% trans "Контраст" %}</span>
+        <button type="button" data-a="bw">{% trans "Чёрное на белом" %}</button>
+        <button type="button" data-a="wb">{% trans "Белое на чёрном" %}</button></div>
+      <div class="a11y-row"><button type="button" data-a="img">{% trans "Скрыть картинки" %}</button>
+        <button type="button" data-a="reset">{% trans "Сбросить" context "a11y" %}</button></div>
+    </div>
+  </div></header>
+  <div class="scrim" id="scrim"></div>
+
+  {% if acting_as_client %}
+  <div class="acting-bar"><div class="container">
+    <span>{% icon "user" %} {% trans "Вы работаете от имени клиента:" %} <b>{{ acting_user.profile.full_name }}</b></span>
+    <form method="post" action="{% url 'accounts:agent_stop' %}">{% csrf_token %}<button class="btn btn-sm btn-line" type="submit">{% trans "Выйти из карточки" %}</button></form>
+  </div></div>
+  {% endif %}
+
+  {% if messages %}
+  <div class="container flash-wrap">
+    {% for m in messages %}<div class="flash flash-{{ m.level_tag }}">{{ m }}</div>{% endfor %}
+  </div>
+  {% endif %}
+
+  {% block main %}<main>{% block content %}{% endblock %}</main>{% endblock %}
+
+  <footer class="site-footer"><div class="container">
+    <div class="foot">
+      <div><h4>UniKG</h4>{% trans "Платформа подачи документов в вузы Кыргызстана." %}</div>
+      <div><h4>{% trans "Разделы" %}</h4>{% for item in nav_items %}<a href="{{ item.url }}">{% trans item.label %}</a>{% endfor %}</div>
+      <div><h4>{% trans "Контакты" %}</h4>
+        {% if site_settings.contact_email %}<a href="mailto:{{ site_settings.contact_email }}">{{ site_settings.contact_email }}</a>{% endif %}
+        {% if site_settings.contact_phone %}<a href="tel:{{ site_settings.contact_phone|cut:' ' }}">{{ site_settings.contact_phone }}</a>{% endif %}</div>
+      <div><h4>{% trans "Соцсети" %}</h4>
+        {% if site_settings.instagram %}<a href="{{ site_settings.instagram }}" target="_blank" rel="noopener">Instagram</a>{% endif %}
+        {% if site_settings.telegram %}<a href="{{ site_settings.telegram }}" target="_blank" rel="noopener">Telegram</a>{% endif %}
+        {% if site_settings.whatsapp %}<a href="{{ site_settings.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a>{% endif %}</div>
+    </div>
+    <div class="copy">© 2026 UniKG</div>
+  </div></footer>
+
+  <nav class="tabbar">
+    <a href="{% url 'core:home' %}"><span class="ic">{% icon "home" %}</span>{% trans "Главная" context "tabbar" %}</a>
+    <a href="{% url 'catalog:universities' %}"><span class="ic">{% icon "university" %}</span>{% trans "Вузы" context "tabbar" %}</a>
+    <a href="{% url 'tools:hub' %}"><span class="ic">{% icon "compass" %}</span>{% trans "Инструменты" context "tabbar" %}</a>
+    <a href="{% url 'applications:apply_pick' %}"><span class="ic">{% icon "pencil" %}</span>{% trans "Заявка" %}</a>
+    {% if user.is_authenticated %}<a href="{% url 'applications:dashboard' %}"><span class="ic">{% icon "user" %}</span>{% trans "Кабинет" context "tabbar" %}</a>
+    {% else %}<a href="{% url 'accounts:auth' %}?mode=in"><span class="ic">{% icon "user" %}</span>{% trans "Войти" %}</a>{% endif %}
+  </nav>
+
+  <div class="cmp-bar" id="cmpBar" data-base="{% url 'catalog:compare' %}" hidden>
+    <span>{% trans "Сравнение:" %} <b id="cmpCount">0</b>/4</span>
+    <a class="btn btn-sm" id="cmpGo" href="#">{% trans "Сравнить" %} {% icon "arrow-right" %}</a>
+    <button class="btn btn-sm btn-line" type="button" id="cmpClear" aria-label="{% trans "Очистить" %}">{% icon "x" %}</button>
+  </div>
+
+  {% trans "Можно выбрать не больше 4 учреждений" as t_cmp %}{% trans "Файл слишком большой" as t_big %}{% trans "Низкое разрешение" as t_low %}{% trans "Слишком тёмное фото" as t_dark %}{% trans "Слишком светлое фото" as t_bright %}{% trans "Фото размыто — переснимите" as t_blur %}
+  <script>window.UNIKG_TEXT = {cmpMax: "{{ t_cmp|escapejs }}", tooBig: "{{ t_big|escapejs }}", lowRes: "{{ t_low|escapejs }}", dark: "{{ t_dark|escapejs }}", bright: "{{ t_bright|escapejs }}", blur: "{{ t_blur|escapejs }}"};</script>
+  <script src="{% static 'js/site.js' %}"></script>
+  {% block scripts %}{% endblock %}
+  <script>
+    if ("serviceWorker" in navigator) { navigator.serviceWorker.register("{% url 'core:sw' %}").catch(function () {}); }
+  </script>
+</body>
+</html>

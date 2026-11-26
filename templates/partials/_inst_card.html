@@ -1,0 +1,22 @@
+{% load i18n unikg %}
+<article class="uni{% if inst.kind == 'col' %} col{% endif %}">
+  <div class="uni-media">
+    {% with cover=inst.cover_image %}{% if cover %}<img class="uni-photo" src="{{ cover.url }}" alt="{% trtext inst 'name' %}" loading="lazy">{% else %}<span class="ph-text">{{ inst.abbr }}</span>{% endif %}{% endwith %}
+    {% include "partials/_logo.html" with obj=inst %}
+    <div class="pills">{% include "partials/_pills.html" %}</div>
+  </div>
+  <div class="uni-body">
+    <h3>{% tri inst "name" %}</h3>
+    <div class="loc">{% if inst.city %}{% tri inst.city "name" %}{% elif inst.address %}{{ inst.address }}{% endif %}</div>
+    {% if inst.note_ru or inst.note_ky or inst.note_en %}<p class="note">{% tri inst "note" %}</p>{% endif %}
+    <dl class="uni-meta">
+      {% if inst.kind == "uni" %}<div><dt>{% trans "Язык обучения" %}</dt><dd>{{ inst.lang_codes }}</dd></div>{% endif %}
+      <div><dt>{% trans "Стоимость в год" %}</dt><dd class="price">{{ inst.price_text }}</dd></div>
+      <div><dt>{% trans "Основан" %}</dt><dd>{{ inst.founded|default:"—" }}</dd></div>
+    </dl>
+    <div class="card-actions">
+      <a class="btn btn-sm" href="{{ inst.get_absolute_url }}">{% trans "Подробнее" %} {% icon "arrow-right" %}</a>
+      <label class="cmp-label"><input type="checkbox" class="cmp-check" data-slug="{{ inst.slug }}"> {% trans "Сравнить" %}</label>
+    </div>
+  </div>
+</article>

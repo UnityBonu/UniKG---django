@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load i18n static unikg %}
+{% block title %}UniKG — {{ post.title_ru }}{% endblock %}
+{% block meta_desc %}{{ post.excerpt_ru|default:post.title_ru|truncatechars:180 }}{% endblock %}
+{% block body_class %}pg-bl{% endblock %}
+{% block fonts %}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Manrope:wght@800&family=Playfair+Display:ital,wght@0,700;0,800;1,500&display=swap">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'css/blog.css' %}">{% endblock %}
+{% block main %}
+<main class="section"><div class="container">
+  <article class="bl-article">
+    <a class="bl-back" href="{% url 'blog:list' %}">{% icon "arrow-left" %} {% trans "Все статьи" %}</a><br>
+    {% if post.category %}<span class="bl-cat">{% tri post.category "name" %}</span>{% endif %}
+    <h1>{% tri post "title" %}</h1>
+    <div class="bl-meta">{% tdate post.published_at %} · {{ post.read_minutes }} {% trans "мин чтения" %}</div>
+    {% if post.cover %}<figure class="bl-cover c0"><img src="{{ post.cover.url }}" alt="{{ post.title_ru }}" loading="lazy"></figure>{% endif %}
+
+    {% if body_fallback %}<p class="bl-langnote">{% trans "Эта статья пока доступна только на русском языке." %}</p>{% endif %}
+    <div class="bl-body">{{ body|safe }}</div>
+
+    <div class="bl-cta">
+      <h2>{% trans "Готовы подать заявку?" %}</h2>
+      <a class="btn btn-ghost" href="{% url 'applications:apply_pick' %}">{% trans "Подать заявку" %}</a>
+    </div>
+  </article>
+  {% if related %}
+  <section class="bl-related">
+    <h2>{% trans "Читайте также" %}</h2>
+    <div class="bl-grid">
+      {% for p in related %}
+      <a class="bl-card" href="{{ p.get_absolute_url }}">
+        <div class="bl-cover {% cycle 'c0' 'c1' 'c2' %}">{% if p.cover %}<img src="{{ p.cover.url }}" alt="" loading="lazy">{% endif %}</div>
+        <div class="bl-body">{% if p.category %}<span class="bl-cat">{% tri p.category "name" %}</span>{% endif %}<h3>{% tri p "title" %}</h3>
+          <span class="bl-more">{% trans "Читать" %} {% icon "arrow-right" %}</span></div>
+      </a>{% endfor %}
+    </div>
+  </section>{% endif %}
+</div></main>
+{% endblock %}

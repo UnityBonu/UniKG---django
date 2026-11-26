@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n unikg %}
+{% block title %}UniKG — {% trans "Кабинет родителя" %}{% endblock %}
+{% block body_class %}pg-cab{% endblock %}
+{% block main %}
+<main class="section"><div class="container">
+  <h1>{% trans "Кабинет родителя" %}</h1>
+  <p class="lead">{% trans "Только просмотр. Чтобы подключить ребёнка, введите код из его профиля." %}</p>
+  <form class="card form-card" method="post" action="{% url 'accounts:parent_add' %}">{% csrf_token %}
+    <div class="form-inline"><div style="flex:1"><label for="code">{% trans "Код ученика" %}</label><input id="code" name="code" maxlength="8" required style="text-transform:uppercase"></div>
+      <button class="btn" type="submit">{% trans "Подключить" %}</button></div>
+  </form>
+  {% for r in rows %}
+  <div class="card">
+    <h2>{{ r.student.profile.full_name|default:r.student.get_username }}</h2>
+    <p class="muted">{% if r.missing %}{% icon "alert" %} {% trans "Не загружено документов:" %} {{ r.missing }}{% else %}{% icon "check" %} {% trans "Все документы загружены" %}{% endif %}</p>
+    {% for a in r.apps %}<div class="app-card">{% include "partials/_logo.html" with obj=a.institution %}
+      <div class="app-main"><h3>{% tri a.institution "name" %}</h3><p>{{ a.created|date:"d.m.Y" }}{% if a.comment %} · {% icon "chat" %} {{ a.comment }}{% endif %}</p></div>
+      <span class="status {{ a.status_class }}">{{ a.get_status_display }}</span></div>
+    {% empty %}<p class="muted">{% trans "Заявок пока нет." %}</p>{% endfor %}
+    <form method="post" action="{% url 'accounts:parent_unlink' r.link.pk %}">{% csrf_token %}<button class="btn btn-sm btn-line" type="submit">{% trans "Отключить" %}</button></form>
+  </div>
+  {% endfor %}
+</div></main>
+{% endblock %}

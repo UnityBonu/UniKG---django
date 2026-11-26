@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n unikg %}
+{% block title %}UniKG — {% trans "Подать заявку" %}{% endblock %}
+{% block body_class %}pg-cab{% endblock %}
+{% block main %}
+<main class="section"><div class="container wz-wrap">
+  <div class="wz-bar"><span style="width:50%"></span></div>
+  <form class="card wz" method="post">{% csrf_token %}
+    <h2>{% trans "Куда вы хотите поступить?" %}</h2>
+    <p class="lead">{% trans "Можно выбрать 3, 4 и больше учебных заведений." %}</p>
+    <input id="pickSearch" type="search" autocomplete="off" placeholder="{% trans "Поиск" %}">
+    {% for title, items in groups %}
+    <div class="pick-group"><h4 class="pick-h">{% if forloop.first %}{% trans "Университеты" %}{% else %}{% trans "Колледжи" %}{% endif %}</h4>
+      {% for i in items %}
+      <label class="pick-row" data-text="{{ i.abbr|lower }} {{ i.name_ru|lower }} {{ i.name_en|lower }}">
+        <input type="checkbox" name="inst" value="{{ i.slug }}"{% if i.slug in selected or i.slug in applied %} checked{% endif %}{% if i.slug in applied %} disabled{% endif %}>
+        {% include "partials/_logo.html" with obj=i %}
+        <span><b>{% tri i "name" %}</b><small>{% if i.city %}{% tri i.city "name" %}{% endif %}{% if i.slug in applied %} · {% icon "check" %} {% trans "уже подано" %}{% endif %}</small></span>
+      </label>{% endfor %}
+    </div>{% endfor %}
+    <div class="wz-nav"><span>{% trans "Выбрано:" %} <b id="pickCount">0</b></span>
+      <button class="btn" type="submit">{% trans "Продолжить" %}</button></div>
+  </form>
+</div></main>
+{% endblock %}

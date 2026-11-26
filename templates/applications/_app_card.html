@@ -1,0 +1,13 @@
+{% load i18n unikg %}
+<article class="app-card">{% include "partials/_logo.html" with obj=a.institution %}
+  <div class="app-main"><h3><a href="{{ a.institution.get_absolute_url }}">{% tri a.institution "name" %}</a></h3>
+    <p>{% if a.program %}{% tri a.program "name" %}{% elif a.direction %}{% tri a.direction "name" %}{% else %}—{% endif %} · {{ a.get_level_display }} · {{ a.created|date:"d.m.Y" }}</p>
+    <ol class="tl">
+      <li>{% trans "Подано" %}<small>{{ a.created|date:"d.m.Y" }}</small></li>
+      <li class="{% if miss %}wait{% endif %}">{% trans "Документы" %}<small>{{ have|length }}/{{ req|length }}</small></li>
+      <li class="wait">{{ a.get_status_display }}<small>{{ a.updated|date:"d.m.Y" }}</small></li>
+    </ol>
+    {% if a.comment %}<p class="fnote">{% icon "chat" %} {{ a.comment }}</p>{% endif %}
+  </div>
+  <span class="status {% if a.status_class %}{{ a.status_class }}{% elif miss %}warn{% endif %}">{{ a.get_status_display }}</span>
+</article>

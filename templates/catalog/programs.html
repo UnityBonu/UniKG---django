@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load i18n unikg %}
+{% block title %}UniKG — {% trans "Специальности" %}{% endblock %}
+{% block body_class %}pg-programs{% endblock %}
+{% block content %}
+<section class="page-head"><div class="container">
+  <h1>{% trans "Специальности" %}</h1>
+  <p>{% trans "Все специальности вузов и колледжей с проходными баллами. Не знаете, куда пройдёте?" %} <a href="{% url 'tools:match' %}" style="color:#bef264">{% trans "Откройте подбор по баллу ОРТ →" %}</a></p>
+</div></section>
+<section class="section"><div class="container">
+  <form class="form-card" method="get" data-autosubmit>
+    <div class="form-row">
+      <div><label for="pq">{% trans "Поиск" %}</label><input id="pq" name="q" type="search" value="{{ f.q }}"></div>
+      <div><label for="pdir">{% trans "Направление" %}</label>
+        <select id="pdir" name="dir"><option value="">{% trans "Все" %}</option>{% for d in directions %}{% opt_obj d f.dir %}{% endfor %}</select></div>
+      <div><label for="plevel">{% trans "Уровень" %}</label>
+        <select id="plevel" name="level"><option value="">—</option>{% for k, label in levels %}<option value="{{ k }}"{% if f.level == k %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+      <div style="align-self:end"><button class="btn" type="submit">{% trans "Найти" %}</button></div>
+    </div>
+  </form>
+  <p class="found">{% trans "Найдено:" %} <b>{{ page.paginator.count }}</b></p>
+  <div class="table-wrap"><table class="prog-table">
+    <thead><tr><th>{% trans "Специальность" %}</th><th>{% trans "Вуз / колледж" %}</th><th>{% trans "Уровень" %}</th><th>{% trans "Балл: бюджет / контракт" %}</th></tr></thead>
+    <tbody>{% for p in page %}<tr>
+      <td><b>{% tri p "name" %}</b>{% if p.is_sample %}<span class="sample-badge">{% trans "образец" %}</span>{% endif %}<small class="spark">{% tri p.faculty "name" %}</small></td>
+      <td><a href="{{ p.faculty.institution.get_absolute_url }}">{{ p.faculty.institution.abbr }}</a></td>
+      <td>{{ p.get_level_display }}</td><td>{{ p.budget_score|default:"—" }} / {{ p.contract_score|default:"—" }}</td></tr>
+    {% empty %}<tr><td colspan="4">—</td></tr>{% endfor %}</tbody></table></div>
+  {% include "partials/_pagination.html" %}
+</div></section>
+{% endblock %}

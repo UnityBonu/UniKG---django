@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load i18n unikg %}
+{% block title %}UniKG — {% trans "Мои клиенты" %}{% endblock %}
+{% block body_class %}pg-cab{% endblock %}
+{% block main %}
+<main class="section"><div class="container">
+  <h1>{% trans "Мои клиенты" %}</h1>
+  <p class="lead">{% trans "Ведите несколько абитуриентов из одного аккаунта: откройте карточку клиента — и подавайте заявки, загружайте документы от его имени." %}</p>
+  <div class="grid-2">
+    <div>
+      {% for c in clients %}<div class="client-card"><div><b>{{ c.profile.full_name }}</b><small class="muted" style="display:block">{{ c.profile.phone }} · {{ c.profile.get_country_display }} · {{ c.applications.count }} {% trans "заявок" %}</small></div>
+        <form method="post" action="{% url 'accounts:agent_switch' c.pk %}">{% csrf_token %}<button class="btn btn-sm" type="submit">{% trans "Открыть" %} {% icon "arrow-right" %}</button></form></div>
+      {% empty %}<p class="muted">{% trans "Клиентов пока нет." %}</p>{% endfor %}
+    </div>
+    <form class="card form-card" method="post">{% csrf_token %}
+      <h3>+ {% trans "Новый клиент" %}</h3>
+      {{ form.non_field_errors }}
+      <label for="id_full_name">{% trans "Полное имя" %}</label>{{ form.full_name }}{{ form.full_name.errors }}
+      <label for="id_phone">{% trans "Телефон" %}</label>{{ form.phone }}
+      <label for="id_country">{% trans "Страна" %}</label>{{ form.country }}
+      <label for="id_school">{% trans "Школа" %}</label>{{ form.school }}
+      <p></p><button class="btn" type="submit">{% trans "Добавить" %}</button>
+    </form>
+  </div>
+</div></main>
+{% endblock %}

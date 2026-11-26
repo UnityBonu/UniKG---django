@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load i18n unikg %}
+{% block title %}UniKG — {% trans "Сравнение" %}{% endblock %}
+{% block body_class %}pg-unis{% endblock %}
+{% block content %}
+<section class="page-head"><div class="container">
+  <h1>{% trans "Сравнение" %}</h1>
+  <p>{% trans "До 4 вузов или колледжей рядом." %}</p>
+</div></section>
+<section class="section" id="cmpPage"><div class="container">
+  {% if items|length < 2 %}
+    <p class="lead">{% trans "Отметьте «Сравнить» минимум у двух учреждений в каталоге." %}</p>
+    <a class="btn" href="{% url 'catalog:universities' %}">{% trans "Открыть каталог" %}</a>
+  {% else %}
+  <div class="table-wrap"><table class="cmp-table">
+    <thead><tr><th></th>{% for i in items %}<th><div class="cmp-head">{% include "partials/_logo.html" with obj=i %}<a href="{{ i.get_absolute_url }}"><b>{{ i.abbr }}</b></a><button type="button" class="btn btn-sm btn-line cmp-remove" data-slug="{{ i.slug }}">{% icon "x" %}</button></div></th>{% endfor %}</tr></thead>
+    <tbody>
+      <tr><td>{% trans "Название" %}</td>{% for i in items %}<td>{% tri i "name" %}</td>{% endfor %}</tr>
+      <tr><td>{% trans "Город" %}</td>{% for i in items %}<td>{% if i.city %}{% tri i.city "name" %}{% else %}—{% endif %}</td>{% endfor %}</tr>
+      <tr><td>{% trans "Тип" %}</td>{% for i in items %}<td>{{ i.get_inst_type_display|default:"—" }}</td>{% endfor %}</tr>
+      <tr><td>{% trans "Языки" %}</td>{% for i in items %}<td>{{ i.lang_codes }}</td>{% endfor %}</tr>
+      <tr><td>{% trans "Стоимость в год" %}</td>{% for i in items %}<td>{{ i.price_text }}</td>{% endfor %}</tr>
+      <tr><td>{% trans "Общежитие" %}</td>{% for i in items %}<td>{% if i.has_dormitory %}{% icon "check" %}{% if i.dorm_price_month %} {{ i.dorm_price_month|intspace }} сом/{% trans "мес" %}{% endif %}{% else %}—{% endif %}</td>{% endfor %}</tr>
+      <tr><td>{% trans "Основан" %}</td>{% for i in items %}<td>{{ i.founded|default:"—" }}</td>{% endfor %}</tr>
+      <tr><td>{% trans "Медицинский" %}</td>{% for i in items %}<td>{% if i.is_medical %}{% icon "check" %}{% else %}—{% endif %}</td>{% endfor %}</tr>
+      <tr><td>{% trans "Международный" %}</td>{% for i in items %}<td>{% if i.is_international %}{% icon "check" %}{% else %}—{% endif %}</td>{% endfor %}</tr>
+      <tr><td>{% trans "Направления" %}</td>{% for i in items %}<td>{% for d in i.directions.all %}{% tri d "name" %}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</td>{% endfor %}</tr>
+      <tr><td></td>{% for i in items %}<td><a class="btn btn-sm" href="{% url 'applications:apply_pick' %}?add={{ i.slug }}">{% trans "Подать" %}</a></td>{% endfor %}</tr>
+    </tbody></table></div>
+  {% endif %}
+</div></section>
+{% endblock %}

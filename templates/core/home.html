@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% load i18n static unikg l10n %}
+{% block body_class %}pg-home{% endblock %}
+{% block content %}
+    <section class="hero{% if site_settings.hero_image %} hero-photo{% endif %}"{% if site_settings.hero_image %} style="--hero-img:url('{{ site_settings.hero_image.url }}');--hero-dim:{{ site_settings.hero_dim|unlocalize }}"{% endif %}>
+      <div class="container hero-grid">
+        <div class="hero-copy{% if site_settings.hero_image and site_settings.hero_blur %} frosted{% endif %}">
+          <span class="eyebrow">{% trans "Онлайн-платформа для абитуриентов Кыргызстана" %}</span>
+          <h1>{% blocktrans trimmed %}Поступайте в вузы Кыргызстана <em class="acc">легко и надёжно</em>{% endblocktrans %}</h1>
+          <p>{% trans "Укажите баллы ОРТ, найдите подходящие специальности и подайте документы онлайн через одну платформу." %}</p>
+          <div class="hero-cta">
+            <a class="btn" href="{% url 'applications:apply_pick' %}">{% trans "Подать документы" %}</a>
+            <a class="btn btn-ghost" href="{% url 'tools:match' %}">{% trans "Где я пройду?" %}</a>
+          </div>
+        </div>
+        <div class="glass" aria-hidden="true">
+          <div class="g-top">
+            <span class="chip">КНУ</span>
+            <div>
+              <b>{% trans "Информатика" %}</b>
+              <small>{% trans "Бишкек - Государственный" %}</small>
+            </div>
+          </div>
+          <ol class="tl">
+            <li>{% trans "Подано" %}<small>15 {% trans "июня" %}</small></li>
+            <li>{% trans "Документы проверены" %}<small>22 {% trans "июня" %}</small></li>
+            <li class="wait">{% trans "Собеседование" %}</li>
+          </ol>
+          <div class="sample">{% trans "Пример заявки" %}</div>
+        </div>
+      </div>
+    </section>
+
+    {% if logos %}
+    <section class="marquee-sec">
+      <p class="center">{% trans "Университеты Кыргызстана на платформе" %}</p>
+      <div class="marquee"><div class="track">
+        {% for _ in "12" %}{% for u in logos %}<div class="m-item">{% include "partials/_logo.html" with obj=u %}</div>{% endfor %}{% endfor %}
+      </div></div>
+    </section>
+    {% endif %}
+
+    <section class="section bento-sec" id="bentoSec">
+      <div class="container">
+        <h2 class="reveal-title">{% trans "Всё для поступления в одном месте" %}</h2>
+        <div class="bento" id="bento">
+          <a class="tile reveal t-navy t-wide t-tall" href="{% url 'catalog:universities' %}">
+            <div><div class="big">{{ uni_count }}</div></div>
+            <div><h3>{% trans "вузов в каталоге" %}</h3>
+              <p>{% trans "Фильтры по городу, типу, языку и направлению." %}</p></div>
+            <span class="arrow">{% icon "arrow-right" %}</span>
+          </a>
+          <a class="tile reveal t-blue" href="{% url 'tools:match' %}">
+            <div><h3>{% trans "Где я пройду?" %}</h3>
+              <p>{% trans "Балл ОРТ → вузы и специальности." %}</p></div>
+            <span class="arrow">{% icon "arrow-right" %}</span>
+          </a>
+          <a class="tile reveal t-em" href="{% url 'tools:career' %}">
+            <div><h3>{% trans "Профтест" %}</h3>
+              <p>{% trans "10 вопросов — подходящие направления." %}</p></div>
+            <span class="arrow">{% icon "arrow-right" %}</span>
+          </a>
+          <a class="tile reveal t-wide" href="{% url 'applications:calendar' %}">
+            <div><h3>{% trans "Календарь дедлайнов" %}</h3>
+              <p>{% trans "Сроки ваших вузов в одном месте + напоминания." %}</p></div>
+            <span class="arrow">{% icon "arrow-right" %}</span>
+          </a>
+          <a class="tile reveal t-wide" href="{% url 'tools:cost' %}">
+            <div><h3>{% trans "Сколько стоит учиться?" %}</h3>
+              <p>{% trans "Обучение + общежитие + жизнь в городе." %}</p></div>
+            <span class="arrow">{% icon "arrow-right" %}</span>
+          </a>
+          <div class="tile reveal t-wide t-lang"><b>RU · KG · EN</b>
+            <p>{% trans "Сайт на русском, кыргызском и английском языках." %}</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>{% trans "Три шага — один вечер" %}</h2>
+        <p class="lead">{% trans "Оформите профиль один раз, а платформа подставит ваши данные в каждую заявку." %}</p>
+        <div class="grid-3">
+          <article class="card step-card"><span class="num">01</span>
+            <h3>{% trans "Один профиль" %}</h3>
+            <p>{% trans "Загрузите паспорт, аттестат и сертификат ОРТ один раз — документы хранятся в кабинете, а система проверит качество файлов." %}</p></article>
+          <article class="card step-card"><span class="num">02</span>
+            <h3>{% trans "Выберите вузы" %}</h3>
+            <p>{% trans "Сравнивайте до 4 вузов рядом, считайте расходы и смотрите проходные баллы по специальностям." %}</p></article>
+          <article class="card step-card"><span class="num">03</span>
+            <h3>{% trans "Следите за статусом" %}</h3>
+            <p>{% trans "Статус заявки, дедлайны и уведомления на email и в Telegram. Родители видят статус по вашему коду." %}</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="container">
+        <h2>{% trans "Перед началом: что понадобится" %}</h2>
+        <p class="lead">{% trans "Короткий список. Файлы загружаются один раз и используются для всех заявок." %}</p>
+        {% trans "Граждане КР" as ha %}{% trans "Иностранцы" as hb %}
+        {% include "partials/_docs_table.html" with head_a=ha head_b=hb %}
+      </div>
+    </section>
+
+    {% if news %}
+    <section class="section">
+      <div class="container">
+        <h2>{% trans "Новости и статьи" %}</h2>
+        <div class="news-grid">
+          {% for p in news %}
+          <a class="card news-card" href="{{ p.get_absolute_url }}">
+            <div class="nc-img">{% if p.cover %}<img src="{{ p.cover.url }}" alt="" loading="lazy">{% endif %}</div>
+            <small>{% tdate p.published_at %}</small>
+            <h3>{% tri p "title" %}</h3>
+            {% if p.excerpt_ru %}<p>{% tri p "excerpt" %}</p>{% endif %}
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if faqs %}
+    <section class="section">
+      <div class="container">
+        <h2>{% trans "Частые вопросы" %}</h2>
+        {% for f in faqs %}<details><summary>{% tri f "question" %}</summary><p>{% tri f "answer" %}</p></details>{% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="section dark">
+      <div class="container">
+        <h2>{% trans "Готовы начать?" %}</h2>
+        <a class="btn btn-ghost" href="{% url 'applications:apply_pick' %}">{% trans "Подать заявку" %}</a>
+      </div>
+    </section>
+{% endblock %}

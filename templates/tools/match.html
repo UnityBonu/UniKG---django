@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load i18n unikg %}
+{% block title %}UniKG — {% trans "Где я пройду?" %}{% endblock %}
+{% block body_class %}pg-colleges pg-tools{% endblock %}
+{% block content %}
+<section class="col-hero"><div class="container">
+  <span class="hero-ico">{% icon "target" %}</span>
+  {% trans "Где я пройду?" %}</h1>
+  <p>{% trans "Введите балл ОРТ — мы сравним его с проходными баллами специальностей." %}</p>
+</div></section>
+<section class="section col-body"><div class="container">
+  <form class="form-card" method="get">
+    <div class="form-row">
+      <div><label for="score">{% trans "Балл ОРТ (60–245)" %}</label><input id="score" name="score" type="number" min="60" max="245" value="{{ f.score }}" required></div>
+      <div><label for="kind">{% trans "Тип" %}</label><select id="kind" name="kind"><option value=""{% if f.kind|stringformat:"s" == "" %} selected{% endif %}>{% trans "Вузы и колледжи" %}</option><option value="uni"{% if f.kind|stringformat:"s" == "uni" %} selected{% endif %}>{% trans "Только вузы" %}</option><option value="col"{% if f.kind|stringformat:"s" == "col" %} selected{% endif %}>{% trans "Только колледжи" %}</option></select></div>
+      <div><label for="city">{% trans "Город" %}</label><select id="city" name="city"><option value="">{% trans "Любой" %}</option>{% for c in cities %}{% opt_obj c f.city %}{% endfor %}</select></div>
+      <div><label for="dir">{% trans "Направление" %}</label><select id="dir" name="dir"><option value="">{% trans "Любое" %}</option>{% for d in directions %}{% opt_obj d f.dir %}{% endfor %}</select></div>
+      <div><label for="lang">{% trans "Язык обучения" %}</label><select id="lang" name="lang"><option value="">{% trans "Любой" %}</option>{% for l in languages %}<option value="{{ l.code }}"{% if f.lang == l.code %} selected{% endif %}>{{ l.name }}</option>{% endfor %}</select></div>
+      <div><label for="price">{% trans "Контракт до, сом/год" %}</label><input id="price" name="price" type="number" min="0" step="1000" value="{{ f.price }}"></div>
+    </div>
+    <p></p><button class="btn" type="submit">{% trans "Подобрать" %}</button>
+  </form>
+
+  {% if error %}<p class="flash flash-error" style="margin-top:16px">{% trans "Балл ОРТ — от 60 до 245." %}</p>{% endif %}
+
+  {% if groups %}
+    <p class="found" style="margin-top:22px">{% trans "Ваш балл:" %} <b>{{ score }}</b> · {% trans "Найдено вариантов:" %} <b>{{ total }}</b></p>
+    {% for key, items in groups.items %}
+      {% if items %}
+      <div class="res-group"><span class="dot dot-{{ key }}"></span><h2>{% if key == "safe" %}{% trans "Надёжно (запас ≥15 баллов)" %}{% elif key == "real" %}{% trans "Реально (на уровне проходного)" %}{% else %}{% trans "Рискованно (до 10 баллов не хватает)" %}{% endif %}</h2></div>
+      {% for r in items %}
+      <div class="match-card">
+        {% include "partials/_logo.html" with obj=r.inst %}
+        <div><b>{% tri r.p "name" %}{% if r.p.is_sample %}<span class="sample-badge">{% trans "образец" %}</span>{% endif %}</b>
+          <small><a href="{{ r.inst.get_absolute_url }}">{{ r.inst.abbr }}</a>{% if r.inst.city %} · {% tri r.inst.city "name" %}{% endif %} · {% tri r.p.faculty "name" %}</small>
+          {% if r.history %}<small>{% for h in r.history %}{{ h.year }}: {{ h.budget_score|default:"–" }}/{{ h.contract_score|default:"–" }}{% if not forloop.last %} · {% endif %}{% endfor %}</small>{% endif %}</div>
+        <div><span class="badge-t badge-{{ r.tier }}">{% if r.tier == "budget" %}{% trans "Бюджет" %}{% else %}{% trans "Контракт" %}{% endif %}</span>
+          <span class="margin">{% if r.margin >= 0 %}+{% endif %}{{ r.margin }} {% trans "балл" %}{% if r.tier == "contract" and r.price %} · {{ r.price|intspace }} {% if r.currency == "USD" %}${% else %}сом{% endif %}{% endif %}</span></div>
+      </div>{% endfor %}
+      {% endif %}
+    {% endfor %}
+    {% if not total %}<p class="empty" style="display:block">{% trans "По этим условиям ничего не найдено. Смягчите фильтры." %}</p>{% endif %}
+    {% if skipped %}<p class="fnote">{% trans "Не учтены специальности без проходных баллов:" %} {{ skipped }}</p>{% endif %}
+    <p class="fnote">{% trans "Проходные баллы меняются каждый год и приведены ориентировочно. Решение принимает приёмная комиссия / Министерство." %}</p>
+  {% endif %}
+</div></section>
+{% endblock %}

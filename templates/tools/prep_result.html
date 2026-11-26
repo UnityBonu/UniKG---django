@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n unikg %}
+{% block title %}UniKG — {% trans "Результат" %}{% endblock %}
+{% block body_class %}pg-colleges pg-tools{% endblock %}
+{% block content %}
+<section class="col-hero"><div class="container">
+  <span class="hero-ico">{% icon "clipboard" %}</span>
+  {{ right }} / {{ total }}</h1>
+  <p>{% if right == total and total %}{% icon "trophy" %} {% trans "Отлично!" %}{% else %}{% trans "Разберите ошибки ниже — так запоминается лучше всего." %}{% endif %}</p>
+</div></section>
+<section class="section col-body"><div class="container">
+  {% for r in results %}
+  <div class="q-card"><h3>{{ forloop.counter }}. {% if r.ok %}{% icon "check" %}{% else %}{% icon "x" %}{% endif %}</h3><p>{{ r.q.text|linebreaksbr }}</p>
+    {% for c in r.q.choices.all %}<div class="opt-line{% if c.is_correct %} right{% elif r.chosen and r.chosen.pk == c.pk %} wrong{% endif %}">{{ c.text }}</div>{% endfor %}
+    {% if r.q.explanation %}<div class="explain">{% icon "bulb" %} {{ r.q.explanation|linebreaksbr }}</div>{% endif %}</div>
+  {% endfor %}
+  <a class="btn" href="{% url 'tools:prep' %}">{% trans "Ещё 5 вопросов" %}</a>
+</div></section>
+{% endblock %}
