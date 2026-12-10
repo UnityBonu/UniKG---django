@@ -2,8 +2,7 @@
 
 > ✏️ **TODO (Bonu):** one-line pitch in your own words, e.g. "A platform that helps school graduates in Kyrgyzstan find a university, compare programs and track their applications."
 
-<!-- ✏️ TODO (Bonu): add a screenshot of the home page, e.g. docs/screenshot.png -->
-<!-- ![UniKG home page](docs/screenshot.png) -->
+![UniKG home page](docs/screenshot.png)
 
 ## The problem
 
